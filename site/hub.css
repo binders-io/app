@@ -315,3 +315,6 @@ picture.shot { display: block; }
   .hero::before, .eyebrow i, .window-bar .live i, .dot.working, .clip-badge i { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
 }
+@media (max-width: 600px) {
+  .shot video.clip + .clip-badge { left: 8px; top: 8px; padding: 4px 8px; font-size: 10px; gap: 5px; }
+}

@@ -85,7 +85,7 @@
       <div class="stage" data-story>
         <figure class="window">
           <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">hub.harbor.example</span><span class="live"><i></i>Live</span></div>
-          <video class="clip" data-src="assets/hub-clip-home.mp4" poster="assets/hub-home-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Home on a demo hub: the agent network live, with cards being built, one agent asking a question and cards queued, and today's numbers under it."></video>
+          <video class="clip" data-src="assets/hub-clip-home.mp4" data-first="assets/hub-clip-home.webp" poster="assets/hub-home-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Home on a demo hub: the agent network live, with cards being built, one agent asking a question and cards queued, and today's numbers under it."></video>
         </figure>
 
         <div class="float ask" aria-hidden="true">
@@ -149,7 +149,7 @@
             <p>A spec has four parts: Why, What, Done when and Not now. Write it with your team, live, in Markdown, or type a line on Home and it opens as a new spec. Distill reads it and proposes the work, as one card with its parts or a card for each change in it. Nothing reaches the board until someone accepts it.</p>
             <span class="state" data-states='[["working", "Writing the Why"], ["waiting", "2 parts proposed"], ["done", "Accepted as one card"]]'><i style="background:var(--done)"></i><span>Accepted as one card</span></span>
           </div>
-          <div class="shot"><video class="clip" data-src="assets/hub-clip-spec.mp4" poster="assets/hub-note-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="A spec typed on Home opens as a spec called Annual plans, and Distill proposes its work beside it."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
+          <div class="shot"><video class="clip" data-src="assets/hub-clip-spec.mp4" data-first="assets/hub-clip-spec.webp" poster="assets/hub-note-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="A spec typed on Home opens as a spec called Annual plans, and Distill proposes its work beside it."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
         </li>
         <li class="step reveal" id="step-2">
           <div class="step-text">
@@ -158,7 +158,7 @@
             <p>One line from the Agents page adds a machine. The runner starts Claude Code, Codex, OpenCode, Copilot CLI, DeepSeek Harness or a command of your own where your code already is, and each card gets its own worktree and branch, so your checkout is never touched. An agent can also work in the cloud, on a machine the hub starts for one job and removes when it's done.</p>
             <span class="state" data-states='[["done", "4 agents online"], ["working", "Cursor took a card"], ["working", "3 building now"]]'><i style="background:var(--working)"></i><span>3 building now</span></span>
           </div>
-          <div class="shot"><video class="clip" data-src="assets/hub-clip-board.mp4" poster="assets/hub-agents-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The board as agents take cards and work them, one stopping to ask a question."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
+          <div class="shot"><video class="clip" data-src="assets/hub-clip-board.mp4" data-first="assets/hub-clip-board.webp" poster="assets/hub-agents-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The board as agents take cards and work them, one stopping to ask a question."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
         </li>
         <li class="step reveal" id="step-3">
           <div class="step-text">
@@ -177,7 +177,7 @@
             <p>The Network draws your binder as it moves: the agents, the cards they hold, the queue, and the people the work waits on. Open a card and its session reads like a chat, with every step the agent took and what it’s doing now. When an agent is stuck it asks on the card, and your answer goes straight back to it.</p>
             <span class="state" data-states='[["working", "Reading the receipt template"], ["working", "Running the settings tests"], ["waiting", "Asks you a question"], ["done", "18 passed"]]'><i style="background:var(--working)"></i><span>Running the settings tests</span></span>
           </div>
-          <div class="shot"><video class="clip" data-src="assets/hub-clip-network.mp4" poster="assets/hub-network-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Network: an agent takes a card from the queue, and its steps come in as it works."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
+          <div class="shot"><video class="clip" data-src="assets/hub-clip-network.mp4" data-first="assets/hub-clip-network.webp" poster="assets/hub-network-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Network: an agent takes a card from the queue, and its steps come in as it works."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
         </li>
         <li class="step reveal" id="step-5">
           <div class="step-text">
@@ -186,7 +186,7 @@
             <p>A change set holds the pull requests behind one piece of work, across repos. Press Integrate and the hub merges them together in each repo first and runs the checks on the whole set, and what doesn’t fit together goes to an agent to fix. An agent writes the debrief, with each “done when” checked off and the tests that prove it. Approve once, and Binders merges them in order.</p>
             <span class="state" data-states='[["working", "Merging together"], ["done", "Checks passed on the whole set"], ["waiting", "Waiting for you"]]'><i style="background:var(--waiting)"></i><span>Waiting for you</span></span>
           </div>
-          <div class="shot"><video class="clip" data-src="assets/hub-clip-change-set.mp4" poster="assets/hub-change-set-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Change set #12: three pull requests in merge order across three repos, then its debrief."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
+          <div class="shot"><video class="clip" data-src="assets/hub-clip-change-set.mp4" data-first="assets/hub-clip-change-set.webp" poster="assets/hub-change-set-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="Change set #12: three pull requests in merge order across three repos, then its debrief."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
         </li>
         <li class="step reveal" id="step-6">
           <div class="step-text">
@@ -223,7 +223,7 @@
           <p>The Brain answers from a binder’s notes and cards and shows which ones it used. It can answer with a chart, a table or a drawing, and when it can do something for you, like stopping a few cards, it offers a button. It also reads what waits on you and says what it makes of each.</p>
           <p>By default your own agent answers, on your machine and with your own sign-in, so the hub needs no model of its own. You can also give the hub Claude, or a model on your own machines, like a Mac or a DGX Spark running Ollama, LM Studio or vLLM. One switch keeps every model on your own network.</p>
         </div>
-        <div class="shot"><video class="clip" data-src="assets/hub-clip-brain.mp4" poster="assets/hub-brain-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Brain answering how many cards are in each stage, with a chart and a table."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
+        <div class="shot"><video class="clip" data-src="assets/hub-clip-brain.mp4" data-first="assets/hub-clip-brain.webp" poster="assets/hub-brain-dark.webp" width="1600" height="1000" muted loop playsinline preload="none" aria-label="The Brain answering how many cards are in each stage, with a chart and a table."></video><span class="clip-badge" aria-hidden="true"><i></i>Demo hub, live</span></div>
       </div>
     </div>
   </section>

@@ -18,27 +18,36 @@
 
   // Clips of the app: loaded when close, played while at least a third is in view, paused when not.
   var clips = document.querySelectorAll("video.clip[data-src]");
+  function load(v) {
+    if (v.getAttribute("src")) return;
+    // The clip's own first frame, so it starts without a jump; until then (and for reduced motion) the picture.
+    if (v.getAttribute("data-first")) v.poster = v.getAttribute("data-first");
+    v.preload = "auto";
+    v.src = v.getAttribute("data-src");
+  }
+  function want(v, on) {
+    v._on = on;
+    if (!on) { v.pause(); return; }
+    load(v);
+    var p = v.play();
+    // A play that loses a race with loading is tried again once the clip can play.
+    if (p && p.catch) p.catch(function () { v.addEventListener("canplay", function () { if (v._on && v.paused) v.play().catch(function () {}); }, { once: true }); });
+  }
   if (!still && seen) {
     var near = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var v = e.target;
-        if (!v.src) { v.src = v.getAttribute("data-src"); v.load(); }
-        near.unobserve(v);
-      });
+      entries.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } });
     }, { rootMargin: "600px 0px" });
     var play = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else v.pause();
-      });
+      entries.forEach(function (e) { want(e.target, e.isIntersecting); });
     }, { threshold: 0.33 });
     clips.forEach(function (v) {
       v.muted = true;
       v.addEventListener("playing", function () { v.classList.add("playing"); });
       near.observe(v);
       play.observe(v);
+    });
+    document.addEventListener("visibilitychange", function () {
+      clips.forEach(function (v) { if (v._on) document.hidden ? v.pause() : want(v, true); });
     });
   }
 
