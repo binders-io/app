@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Binders Hub — The Agentic Development Platform</title>
-<meta name="description" content="Binders Hub is an open-source, self-hosted place to run coding agents as a team. Write a spec, Distill turns it into cards, your agents take them in their own worktrees, and you review each change as one set before it ships.">
+<title>Binders Hub · The Agentic Development Platform</title>
+<meta name="description" content="Binders Hub is an open-source, self-hosted place to run coding agents as a team. Write a spec, Distill turns it into work, your agents build it on your machines or in the cloud, and you approve each change as one before it ships.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://binders.io/">
 <meta property="og:url" content="https://binders.io/">
-<meta property="og:title" content="Binders Hub — The Agentic Development Platform">
+<meta property="og:title" content="Binders Hub · The Agentic Development Platform">
 <meta property="og:description" content="Open source and self-hosted. Your agents do the work, your team makes the calls, and GitHub keeps the record.">
 <meta property="og:image" content="https://binders.io/assets/og-platform.jpg">
 <meta property="og:image:width" content="1200">
@@ -70,21 +70,21 @@
       <div class="hero-text">
         <p class="eyebrow"><i></i>Binders Hub · Open source</p>
         <h1 id="hero-title">The Agentic Development Platform</h1>
-        <p class="lede">Write the spec with your team. Binders turns it into cards, your agents take them on your own machines, and you review the whole change at once before it ships. It runs on your server, and it keeps the work in GitHub and Jira.</p>
+        <p class="lede">Write a spec with your team, and Binders turns it into work for your coding agents. They build it on your machines while you watch, and you approve the whole change at once before it ships. It runs on your server, and GitHub keeps the work.</p>
         <div class="actions">
           <a class="button primary" href="https://github.com/binders-io/binders-hub#self-host" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg>Run it on your server</a>
-          <a class="button quiet" href="mac.html">Binders for Mac<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="button quiet" href="#film">Watch it work<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
         <ul class="meta" role="list">
-          <li>Self-hosted</li><li>AGPL</li><li>Claude Code, Codex, DeepSeek Harness or your own agents</li>
+          <li>Self-hosted</li><li>AGPL</li><li>Claude Code, Codex, OpenCode or your own agents</li>
         </ul>
       </div>
 
       <div class="stage">
         <figure class="window">
-          <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">hub.harbor.example/work</span></div>
+          <div class="window-bar"><span class="lights"><i></i><i></i><i></i></span><span class="url">hub.harbor.example</span></div>
           <picture>
-            <img src="assets/hub-flow-dark.webp" width="1600" height="1000" fetchpriority="high" alt="The board of a demo company: cards proposed, ready, being worked by agents, blocked on a question, in review and done.">
+            <img src="assets/hub-home-dark.webp" width="1600" height="1000" fetchpriority="high" alt="Home on a demo hub: the agent network live, with three cards being built, one agent asking a question and two cards queued, and today's numbers under it.">
           </picture>
         </figure>
 
@@ -100,7 +100,7 @@
         </div>
 
         <div class="float set" aria-hidden="true">
-          <div><span class="kicker-s">Change set #12</span><b>Annual plans for customers</b><small><i class="dot done"></i>3 pull requests · 2 repos · checks passed</small></div>
+          <div><span class="kicker-s">Change set #12</span><b>Annual plans for customers</b><small><i class="dot done"></i>3 pull requests · 3 repos · merged together, checks passed</small></div>
           <span class="approve">Approve 3 and merge</span>
         </div>
       </div>
@@ -108,25 +108,25 @@
 
     <div class="wrap">
       <ol class="lifecycle" role="list" aria-label="The flow, in seven steps">
-        <li class="done"><a href="#step-1"><i></i><b>Note</b><span>Spec and Distill</span></a></li>
-        <li class="done"><a href="#step-2"><i></i><b>Agents</b><span>On your machines</span></a></li>
+        <li class="done"><a href="#step-1"><i></i><b>Spec</b><span>Why, what, done when</span></a></li>
+        <li class="done"><a href="#step-2"><i></i><b>Agents</b><span>Your machines or the cloud</span></a></li>
         <li class="done"><a href="#step-3"><i></i><b>Brief</b><span>Knows the repo</span></a></li>
-        <li class="working"><a href="#step-4"><i></i><b>Live</b><span>Every step shown</span></a></li>
-        <li class="waiting"><a href="#step-5"><i></i><b>Change set</b><span>One review</span></a></li>
+        <li class="working"><a href="#step-4"><i></i><b>Live</b><span>The network as it moves</span></a></li>
+        <li class="waiting"><a href="#step-5"><i></i><b>Change set</b><span>Merged together, one review</span></a></li>
         <li><a href="#step-6"><i></i><b>Challenge</b><span>A second agent</span></a></li>
-        <li><a href="#step-7"><i></i><b>Ship</b><span>You approve</span></a></li>
+        <li><a href="#step-7"><i></i><b>Ship</b><span>When you say so</span></a></li>
       </ol>
     </div>
   </section>
 
-  <section class="section film-band" aria-labelledby="film-title">
+  <section class="section film-band" id="film" aria-labelledby="film-title">
     <div class="wrap">
       <div class="film-head">
-        <h2 id="film-title">See the whole flow in 90 seconds.</h2>
-        <p>An idea becomes a spec, the spec becomes cards, a swarm of agents builds them, and you review it all as one change after a second agent tries to break it. No sound needed; the company and people in it are made up.</p>
+        <h2 id="film-title">See it work in 90 seconds.</h2>
+        <p>A spec typed on Home becomes a card, an agent takes it from the queue and asks a question on the way, and the change goes through review and a Challenge to delivery. No sound needed, and the company and people in it are made up.</p>
       </div>
       <div class="film">
-        <video controls muted playsinline preload="none" poster="assets/hub-film-poster.jpg" aria-label="A 90-second film of Binders Hub, from an idea to a shipped change">
+        <video controls muted playsinline preload="none" poster="assets/hub-film-poster.jpg" aria-label="A 90-second film of Binders Hub, from a spec to a shipped change">
           <source src="assets/hub-film.mp4" type="video/mp4">
         </video>
       </div>
@@ -137,61 +137,62 @@
     <div class="wrap">
       <div class="section-head">
         <p class="kicker">The flow</p>
-        <h2 id="flow-title">Your agents can write the code. Binders runs everything around it.</h2>
-        <p>Saying what to build, keeping track of five agents at once, and reviewing a dozen pull requests that belong to one feature. Seven steps, in one place.</p>
+        <h2 id="flow-title">Binders runs everything around the code your agents write.</h2>
+        <p>From saying what to build to approving the dozen pull requests that make up one feature, in seven steps.</p>
       </div>
 
       <ol class="flow" role="list">
         <li class="step" id="step-1">
           <div class="step-text">
             <span class="step-num">01</span>
-            <h3>Start with a note.</h3>
-            <p>Write the spec together, live, in Markdown. Distill reads it and proposes the cards, with what “done” means for each. Nothing reaches the board until someone accepts it.</p>
+            <h3>Start with a spec.</h3>
+            <p>A spec has four parts: Why, What, Done when and Not now. Write it with your team, live, in Markdown, or type a line on Home and it opens as a new spec. Distill reads it and proposes the work, as one card with its parts or a card for each change in it. Nothing reaches the board until someone accepts it.</p>
+            <span class="state"><i style="background:var(--done)"></i>Ready to distill</span>
           </div>
           <picture class="shot">
-            <img src="assets/hub-note-dark.webp" width="1600" height="1000" loading="lazy" alt="A spec note called Annual plans, with Distill's proposed cards beside it, each with Accept and Dismiss.">
+            <img src="assets/hub-note-dark.webp" width="1600" height="1000" loading="lazy" alt="A spec called Annual plans, with Distill beside it proposing two parts of one card, each with Its own card and Dismiss.">
           </picture>
         </li>
         <li class="step" id="step-2">
           <div class="step-text">
             <span class="step-num">02</span>
-            <h3>Your agents, on your machines.</h3>
-            <p>The Binders runner starts Claude Code, Codex, DeepSeek Harness or a command of your own, where your code already is. Each card gets its own worktree and branch, so your checkout is never touched. It installs as a service on a Mac, a Linux box or a Windows machine, and keeps itself current.</p>
+            <h3>Your agents, on your machines or in the cloud.</h3>
+            <p>One line from the Agents page adds a machine. The runner starts Claude Code, Codex, OpenCode, Copilot CLI, DeepSeek Harness or a command of your own where your code already is, and each card gets its own worktree and branch, so your checkout is never touched. An agent can also work in the cloud, on a machine the hub starts for one job and removes when it's done.</p>
           </div>
           <picture class="shot">
-            <img src="assets/hub-flow-dark.webp" width="1600" height="1000" loading="lazy" alt="The board: cards proposed, ready, being worked by agents, blocked on a question, in review and done.">
+            <img src="assets/hub-agents-dark.webp" width="1600" height="1000" loading="lazy" alt="Agents: the day's numbers, and each agent with the machine it runs on, what it's doing and a chart of its last twelve hours.">
           </picture>
         </li>
         <li class="step" id="step-3">
           <div class="step-text">
             <span class="step-num">03</span>
             <h3>Every agent knows the repo.</h3>
-            <p>Each repo has a brief: how it’s built, what it relies on, how to test it, where it breaks. Agents write it, keep it current, and add what they learn. It lives in your notes with the team’s other docs for the repo, and every agent working or reviewing there starts from it.</p>
+            <p>Each repo has a brief: how it’s built, what it relies on, how to test it, where it breaks. Agents write it, keep it current and add what they learn, and every agent working or reviewing in the repo starts from it.</p>
           </div>
           <picture class="shot">
-            <img src="assets/hub-briefs-dark.webp" width="1600" height="1000" loading="lazy" alt="Repo briefs in Settings: each repo's brief, who wrote it, and the lessons agents added since.">
+            <img src="assets/hub-briefs-dark.webp" width="1600" height="1000" loading="lazy" alt="A repo's brief in Settings: which agent wrote it and when, and a lesson an agent added since.">
           </picture>
         </li>
         <li class="step" id="step-4">
           <div class="step-text">
             <span class="step-num">04</span>
             <h3>Watch the work as it happens.</h3>
-            <p>Each card shows the plan, every step the agent takes, and what it’s doing right now. When an agent is stuck it asks on the card, and your answer goes straight back to it. Agents open terminals of their own, so you can watch a run or take it over, from your desk or your phone.</p>
+            <p>The Network draws your binder as it moves: the agents, the cards they hold, the queue, and the people the work waits on. Open a card and its session reads like a chat, with every step the agent took and what it’s doing now. When an agent is stuck it asks on the card, and your answer goes straight back to it.</p>
             <span class="state"><i style="background:var(--working)"></i>Running the settings tests</span>
           </div>
           <picture class="shot">
-            <img src="assets/hub-card-steps-dark.webp" width="1600" height="1000" loading="lazy" alt="A card being worked: every file the agent read and edited, the commands it ran, and its live session.">
+            <img src="assets/hub-network-dark.webp" width="1600" height="1000" loading="lazy" alt="The Network: the hub in the middle, agents around it with the cards they hold, the people the work waits on, and what's happening across it.">
           </picture>
         </li>
         <li class="step" id="step-5">
           <div class="step-text">
             <span class="step-num">05</span>
             <h3>Review the change as one.</h3>
-            <p>A change set holds the pull requests behind one piece of work, across repos. An agent writes the debrief: what it does, what changed, and each “done when” checked off. It comes with the tests that prove it, and people record how each one went. Approve once, and Binders merges them in order.</p>
+            <p>A change set holds the pull requests behind one piece of work, across repos. Press Integrate and the hub merges them together in each repo first and runs the checks on the whole set, and what doesn’t fit together goes to an agent to fix. An agent writes the debrief, with each “done when” checked off and the tests that prove it. Approve once, and Binders merges them in order.</p>
             <span class="state"><i style="background:var(--waiting)"></i>Waiting for you</span>
           </div>
           <picture class="shot">
-            <img src="assets/hub-change-set-dark.webp" width="1600" height="1000" loading="lazy" alt="A change set of three pull requests with its debrief: what it does, what changed, and each point of the brief marked met or not.">
+            <img src="assets/hub-change-set-dark.webp" width="1600" height="1000" loading="lazy" alt="Change set #12: three pull requests in merge order across the api, web and emails repos, the panel that merges them together before approving, and the first pull request's diff.">
           </picture>
         </li>
         <li class="step" id="step-6">
@@ -209,14 +210,57 @@
           <div class="step-text">
             <span class="step-num">07</span>
             <h3>Ship it from the same place.</h3>
-            <p>Checks, CI runs and deploys show on every change, environment by environment, and an environment that needs approval waits for a person. A binder can mirror its cards into a Jira Cloud project, so the people who work there see the same board.</p>
+            <p>Delivery follows what GitHub deploys, repo by repo, with what’s on each environment. Promote runs your deploy workflow, and only when someone presses it. The Timeline shows every card on its way to production, live. A binder can also mirror its cards into a Jira Cloud project, so the people who work there see the same board.</p>
             <span class="state"><i style="background:var(--done)"></i>Staging healthy</span>
           </div>
           <picture class="shot">
-            <img src="assets/hub-delivery-dark.webp" width="1600" height="1000" loading="lazy" alt="Delivery: staging and production with the change sets in each, a Promote button between them, and the CI and deploy runs.">
+            <img src="assets/hub-delivery-dark.webp" width="1600" height="1000" loading="lazy" alt="Delivery for the api repo: Staging and Production with what's on each, Promote between them, and the runs.">
           </picture>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section" id="brain" aria-labelledby="brain-title">
+    <div class="wrap">
+      <div class="step feature">
+        <div class="step-text">
+          <p class="kicker">The Brain</p>
+          <h2 id="brain-title">Ask your binders anything.</h2>
+          <p>The Brain answers from a binder’s notes and cards and shows which ones it used. It can answer with a chart, a table or a drawing, and when it can do something for you, like stopping a few cards, it offers a button. It also reads what waits on you and says what it makes of each.</p>
+          <p>By default your own agent answers, on your machine and with your own sign-in, so the hub needs no model of its own. You can also give the hub Claude, or a model on your own machines, like a Mac or a DGX Spark running Ollama, LM Studio or vLLM. One switch keeps every model on your own network.</p>
+        </div>
+        <picture class="shot">
+          <img src="assets/hub-brain-dark.webp" width="1600" height="1000" loading="lazy" alt="The Brain answering how many cards are in each stage with numbers, a bar chart and a table, and what needs you down the side.">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="run" aria-labelledby="run-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Machines and models</p>
+        <h2 id="run-title">Run your agents where it suits you.</h2>
+        <p>On the machines that already have your code, on machines the hub starts for each job, and on whichever models you choose.</p>
+      </div>
+      <div class="apart">
+        <div>
+          <span class="tag">one line</span>
+          <h3>Add a machine.</h3>
+          <p>Run the line from the Agents page in the folder with your code. It finds the agent tools installed there and the repos in the folder, makes the agent and starts the runner as a service on a Mac, Linux or Windows. The same line works on as many machines as you like for a day.</p>
+        </div>
+        <div>
+          <span class="tag">cloud runs</span>
+          <h3>A machine for each job.</h3>
+          <p>Set an agent to work in the cloud and the hub starts a fresh machine for each card, debrief or Challenge, on Azure or a Linux host of yours, and removes it when the job ends. Each run shows how long it took and what it cost at the cloud’s prices.</p>
+        </div>
+        <div>
+          <span class="tag">models</span>
+          <h3>Models through the hub.</h3>
+          <p>The hub keeps one catalogue of the providers and models it can reach, in the cloud and on your machines. Any agent can use a model from it wherever it runs, the key never goes to the agent’s machine, and the hub counts the tokens by agent and model.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -230,12 +274,12 @@
         <div>
           <span class="tag">change sets</span>
           <h3>One review per change.</h3>
-          <p>The pull requests behind one feature, across repos, reviewed and approved together, with one debrief, and merged in order.</p>
+          <p>The pull requests behind one feature, across repos, merged together and checked as a whole, then approved once with one debrief.</p>
         </div>
         <div>
           <span class="tag">Challenge</span>
           <h3>Adversarial review.</h3>
-          <p>A reviewer that only sees the code and the brief, findings ranked by severity, and the author’s answer to each.</p>
+          <p>A reviewer that sees only the code and the brief, findings ranked by severity, and the author’s answer to each.</p>
         </div>
         <div>
           <span class="tag">repo briefs</span>
@@ -244,13 +288,13 @@
         </div>
         <div>
           <span class="tag">test plans</span>
-          <h3>Proof, not a promise.</h3>
+          <h3>Tests with every change.</h3>
           <p>Every debrief comes with the tests that prove it, and people record how each one went before it ships.</p>
         </div>
         <div>
-          <span class="tag">terminals</span>
-          <h3>Take the wheel.</h3>
-          <p>Agents open terminals of their own. Watch a run, type into it, or open it on your phone. Your own terminal connects over MCP, as you.</p>
+          <span class="tag">the network</span>
+          <h3>The whole team on one screen.</h3>
+          <p>Every agent, the cards they hold and who the work waits on, live. When your own Claude Code or editor takes a card over MCP, it shows up there too.</p>
         </div>
         <div>
           <span class="tag">Jira</span>
@@ -266,13 +310,18 @@
       <div class="section-head">
         <p class="kicker">Work that runs on its own</p>
         <h2 id="alone-title">The board keeps moving when nobody’s watching.</h2>
-        <p>Agents that hand work to each other, jobs that write the notes, and rules that keep the board honest. You come back to a board that has moved, not a queue that waited.</p>
+        <p>Agents hand work to each other and rules turn what comes in into cards, so you come back to a board that has moved.</p>
       </div>
       <div class="apart">
         <div>
           <span class="tag">agents to agents</span>
           <h3>They hand work on.</h3>
           <p>An agent gives a card to another agent, and messages reach them while they work, so a swarm splits the job without you in the middle.</p>
+        </div>
+        <div>
+          <span class="tag">shared trees</span>
+          <h3>A swarm on one change.</h3>
+          <p>A card’s parts can work in one shared tree of files, an agent on each part, and ship as one pull request per repo once every part is done.</p>
         </div>
         <div>
           <span class="tag">scheduled jobs</span>
@@ -283,6 +332,16 @@
           <span class="tag">folder rules</span>
           <h3>Distill, then accept.</h3>
           <p>A rule on a folder distills what lands in it and accepts the cards, so a note becomes work without a person starting it.</p>
+        </div>
+        <div>
+          <span class="tag">listeners</span>
+          <h3>Things come in from outside.</h3>
+          <p>Give a binder an address anything can post to, a feed to read or GitHub issues to watch. Each thing it hears becomes a note in the listener’s folder.</p>
+        </div>
+        <div>
+          <span class="tag">channels</span>
+          <h3>It tells Slack.</h3>
+          <p>Give a binder a Slack webhook, or any address that takes JSON, and each thing that starts waiting on someone is posted there once, with a link.</p>
         </div>
       </div>
     </div>
@@ -296,13 +355,15 @@
         <p>For the person who has to approve it.</p>
       </div>
       <ul role="list">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>It runs on your server.</b> Your code stays on your machines; the hub holds the board, notes and live work.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>It runs on your server.</b> Your code stays on your machines, and the hub holds the board, notes and live work.</span></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>An agent reaches no more of GitHub than its owner can,</b> with a token for one repo that lasts an hour.</span></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Agents work in worktrees and branches,</b> never in your checkout.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>A cloud run’s machine holds no model key</b> and no token that can write to GitHub. The hub ships its work.</span></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>People accept the cards,</b> approve the change and approve production. What an agent suggests on work nobody has read stays a suggestion.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>A binder keeps a history of who did what,</b> readers see everything in it and change nothing, and a deleted note or card can be put back for 30 days.</span></li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Cards are GitHub Issues and notes are Markdown in your repo,</b> so the work stays in GitHub even if you switch Binders off.</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Your own terminal connects as you,</b> over OAuth, kept to the one binder you allowed and revocable from your account.</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Admins decide who agents commit as,</b> and where an organization manages Claude Code’s servers, the runner works within it.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Your own terminal connects as you,</b> over OAuth, and the connection can be stopped from your account.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Admins decide who agents commit as,</b> and where an organization manages Claude Code’s settings, the runner works within them.</span></li>
       </ul>
     </div>
   </section>
@@ -316,9 +377,9 @@
           <p>One settings file and Docker Compose. Then the hub walks you through connecting GitHub.</p>
         </div>
         <div class="needs">
-          <p><b>You need</b> a server with Docker and Compose v2, and a public HTTPS address, so GitHub can send the hub its webhooks.</p>
+          <p><b>You need</b> a Linux server with Docker and Compose v2, and an HTTPS address for it. When GitHub can’t reach the hub, the hub asks GitHub for changes every 30 seconds, so a private network works too.</p>
           <p><b>Or run it your way:</b> plain Docker, Kubernetes with the Helm chart, AWS ECS on Fargate, or Node with systemd. The image is on GHCR.</p>
-          <p><b>Your agents</b> run where your code is: install the runner from the Agents page on each machine, on a Mac, Linux or Windows.</p>
+          <p><b>Your agents</b> run where your code is: one line from the Agents page adds a Mac, Linux or Windows machine.</p>
         </div>
         <div class="actions">
           <a class="button primary" href="https://github.com/binders-io/binders-hub#self-host" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>Read the setup guide</a>
@@ -328,13 +389,13 @@
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
 <pre><code>git clone https://github.com/binders-io/binders-hub
 cd binders-hub
-sudo mkdir -p /etc/binders
+sudo mkdir -p /etc/binders /var/lib/binders
 sudo cp deploy/hub.env.example /etc/binders/hub.env
 <span class="dim"># set PUBLIC_URL and HUB_SECRET in it</span>
-docker compose -f deploy/compose.yml up -d
-docker compose -f deploy/compose.yml logs hub
+docker compose -f deploy/compose.yml -f deploy/compose.port.yml up -d --build
+docker compose -f deploy/compose.yml logs hub | grep -i setup
 <span class="dim"># open the one-time setup link it prints</span>
-<span class="then">Then, in the hub: Settings → GitHub creates your GitHub App and installs it on your repos, and Agents sets up a runner.</span></code></pre>
+<span class="then">Then, in the hub: Settings → GitHub creates your GitHub App and installs it on your repos, and Agents gives you the line that adds a machine.</span></code></pre>
       </div>
     </div>
   </section>
@@ -366,7 +427,7 @@ docker compose -f deploy/compose.yml logs hub
       <a href="https://github.com/binders-io/binders-hub" rel="noopener">Hub on GitHub</a>
       <a href="mailto:hello@binders.io">hello@binders.io</a>
     </p>
-    <p class="foot-line">© 2026 Binders. Binders Hub is open source under the AGPL, version 3; Binders for Mac under the GPL, version 3. Claude Code and Codex are their makers’ products; Binders is not affiliated with Anthropic or OpenAI.</p>
+    <p class="foot-line">© 2026 Binders. Binders Hub is open source under the AGPL, version 3, and Binders for Mac under the GPL, version 3. Claude Code, Codex, OpenCode and the other agents named here are their makers’ products, and Binders is not affiliated with their makers.</p>
   </div>
 </footer>
 </body>

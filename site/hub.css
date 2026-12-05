@@ -1,8 +1,7 @@
-/* Binders Hub, the front page. The Hub's own look: white on black, whatever the visitor's system prefers, with colour
-   only for state (amber waiting, green done, red found, blue working). Tokens first; components only use tokens.
-   Fonts are served from the site: Nunito for display, Nunito Sans for text. */
-@font-face { font-family: "Nunito"; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("assets/fonts/nunito-latin.woff2") format("woff2"); }
-@font-face { font-family: "Nunito Sans"; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("assets/fonts/nunito-sans-latin.woff2") format("woff2"); }
+/* Binders Hub, the front page. The Hub's own look: white on black, with one indigo accent and colour otherwise only
+   for state (amber waiting, green done, red found, blue working). Tokens first; components only use tokens.
+   Type is the platform's own, as in the Hub's web app: SF Pro on a Mac, Segoe UI Variable on Windows, Inter where it's
+   installed. Nothing is downloaded. */
 
 :root {
   color-scheme: dark;
@@ -17,13 +16,14 @@
   --code-ink: #e4e4e7;
   --code-dim: #8b8b94;
   --shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.09);
-  --waiting: #f5b041;
+  --accent: #8b8cf8;
+  --waiting: #fbbf24;
   --done: #4ade80;
-  --found: #f87171;
-  --working: #7aa7ff;
-  --display: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --text: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --found: #fb7185;
+  --working: #6cb6ff;
+  --display: "Inter Display", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter Variable", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --text: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --wrap: 1180px;
 }
 
@@ -77,8 +77,8 @@ svg.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: ro
   -webkit-mask-image: radial-gradient(70% 60% at 70% 30%, #000, transparent 75%); mask-image: radial-gradient(70% 60% at 70% 30%, #000, transparent 75%); }
 .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; max-width: 1320px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; padding: 7px 12px 7px 10px; border-radius: 999px; border: 1px solid var(--line-2); font: 800 12px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
-.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--done); box-shadow: 0 0 0 4px color-mix(in srgb, var(--done) 22%, transparent); }
-.hero h1 { font-size: clamp(44px, 5.4vw, 78px); font-weight: 900; line-height: 0.98; letter-spacing: -0.045em; max-width: 11ch; }
+.eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 24%, transparent); }
+.hero h1 { font-size: clamp(44px, 5.4vw, 76px); font-weight: 800; line-height: 1.0; letter-spacing: -0.032em; max-width: 11ch; }
 .hero .lede { margin-top: 24px; max-width: 32rem; font-size: clamp(17px, 1.5vw, 19.5px); line-height: 1.55; color: var(--ink-2); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .hero .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; list-style: none; margin: 22px 0 0; padding: 0; font-size: 14px; font-weight: 600; color: var(--ink-3); }
@@ -105,7 +105,7 @@ svg.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: ro
 .float.ask { left: -22px; top: 0; width: 300px; border-color: color-mix(in srgb, var(--waiting) 55%, var(--line-2)); animation-delay: 0.25s; }
 .answer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 7px 7px 7px 11px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--bg-2); font-size: 12.5px; color: var(--ink); }
 .answer .send { flex: none; padding: 5px 10px; border-radius: 7px; background: var(--ink); color: var(--bg); font: 800 11.5px/1 var(--display); }
-.float.finding { right: -6%; top: 40%; width: 290px; border-left: 3px solid var(--found); animation-delay: 0.55s; }
+.float.finding { right: -6%; top: 57%; width: 290px; border-left: 3px solid var(--found); animation-delay: 0.55s; }
 .float.set { left: 14%; bottom: 0; display: flex; align-items: center; gap: 18px; padding: 14px 14px 14px 18px; animation-delay: 0.85s; }
 .float.set b { display: block; margin-top: 3px; color: var(--ink); font: 900 15px/1.2 var(--display); letter-spacing: -0.01em; }
 .float.set small { display: inline-flex; align-items: center; gap: 7px; margin-top: 5px; font-size: 12.5px; color: var(--ink-3); }
@@ -131,7 +131,7 @@ svg.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: ro
 .lifecycle a:hover b { text-decoration: underline; text-underline-offset: 3px; }
 
 .film-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 48px; margin-bottom: 32px; }
-.film-head h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; max-width: 14ch; }
+.film-head h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; line-height: 1.06; letter-spacing: -0.024em; max-width: 14ch; }
 .film-head p { max-width: 34rem; color: var(--ink-2); font-size: 16.5px; }
 .film { border-radius: 16px; overflow: hidden; background: #000; box-shadow: var(--shadow); aspect-ratio: 16 / 9; }
 .film video { width: 100%; height: 100%; object-fit: cover; }
@@ -140,7 +140,7 @@ svg.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: ro
 .section { padding-block: 96px; border-top: 1px solid var(--line); }
 .section-head { max-width: 46rem; margin-bottom: 56px; }
 .kicker { font: 800 13px/1 var(--display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 16px; }
-.section-head h2 { font-size: clamp(34px, 4.6vw, 56px); font-weight: 900; line-height: 1.04; letter-spacing: -0.035em; }
+.section-head h2 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 800; line-height: 1.06; letter-spacing: -0.026em; }
 .section-head p { margin-top: 18px; font-size: 19px; color: var(--ink-2); }
 
 /* The flow: one step per row, text beside its screen. */
@@ -149,12 +149,16 @@ svg.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: ro
 .step:nth-child(even) .step-text { order: 2; }
 .step-num { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; font: 700 13px/1 var(--mono); color: var(--ink-3); }
 .step-num::after { content: ""; width: 36px; height: 1px; background: var(--line-2); }
-.step h3 { font-size: clamp(26px, 2.8vw, 34px); font-weight: 900; line-height: 1.1; letter-spacing: -0.025em; }
+.step h3 { font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; line-height: 1.12; letter-spacing: -0.02em; }
 .step p { margin-top: 14px; color: var(--ink-2); font-size: 17.5px; }
 .step .state { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); font: 700 13px/1 var(--display); color: var(--ink-2); }
 .step .state i { width: 8px; height: 8px; border-radius: 50%; }
 .shot { border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: var(--bg-2); }
 .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+/* A section built as one step: the Brain. */
+.feature h2 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 800; line-height: 1.06; letter-spacing: -0.026em; }
+.feature .kicker { color: var(--accent); }
+.feature p + p { margin-top: 12px; }
 
 /* What sets it apart */
 .apart { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; }
@@ -162,7 +166,7 @@ svg.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: ro
 .apart > div + div { border-left: 1px solid var(--line-2); }
 .apart > div:nth-child(3n + 1) { border-left: 0; }
 .apart > div:nth-child(n + 4) { border-top: 1px solid var(--line-2); }
-.apart h3 { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; }
+.apart h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.015em; }
 .apart p { margin-top: 10px; color: var(--ink-2); font-size: 16px; }
 .apart .tag { display: inline-block; margin-bottom: 18px; font: 700 12px/1 var(--mono); padding: 6px 9px; border-radius: 6px; background: var(--bg-2); color: var(--ink-2); }
 
@@ -189,7 +193,7 @@ svg.icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: ro
 /* The Mac app */
 .mac { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 32px; align-items: center; padding: 40px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); }
 .mac img { width: 88px; height: 88px; border-radius: 20px; }
-.mac h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08; }
+.mac h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.022em; line-height: 1.1; }
 .mac p { margin-top: 10px; color: var(--ink-2); max-width: 40rem; }
 .mac .fine { margin-top: 12px; font-size: 14px; color: var(--ink-3); }
 
