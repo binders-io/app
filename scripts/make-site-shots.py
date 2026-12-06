@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 
 shots, out = Path(sys.argv[1]), Path(sys.argv[2])
 out.mkdir(parents=True, exist_ok=True)
-SIDEBAR_COLUMN = 496      # px the real window gives its sidebar column (248 pt at 2x)
+SIDEBAR_COLUMN = 482      # px where the window's content starts: a 240 pt sidebar column at 2x and its divider
 HEIGHT = 1520             # 760 pt window
 
 def flat(path: Path, background) -> Image.Image:
@@ -43,23 +43,26 @@ def window(page: str, sidebar: str, name: str, top: int = 0):
     canvas.save(out / f"{name}{SUFFIX}.webp", "WEBP", quality=88, method=6)
     print(name + SUFFIX, canvas.size)
 
-window("demo-home-scroll0.png", "demo-sidebar-home.png", "shot-home")
-# The notes pane on its own: the window capture clips the meetings list where the sidebar overlaps it.
+window("demo-home.png", "demo-sidebar-home.png", "shot-home")
+# The notes pane on its own, below the binder's header and tabs.
 meeting = flat(shots / "demo-meeting.png", PAPER)
-meeting.crop((1040, 330, 2248, 1520)).save(out / f"shot-meeting{SUFFIX}.webp", "WEBP", quality=90, method=6)
-print("shot-meeting" + SUFFIX, (1208, 1190))
+meeting.crop((1062, 400, 2240, 1500)).save(out / f"shot-meeting{SUFFIX}.webp", "WEBP", quality=90, method=6)
+print("shot-meeting" + SUFFIX, (1178, 1100))
+# A card's window as it opens.
+flat(shots / "demo-card.png", PAPER).save(out / f"shot-card{SUFFIX}.webp", "WEBP", quality=88, method=6)
+print("shot-card" + SUFFIX, (2200, 1520))
 
 # A close look at two captured messages and the to-dos found in them.
-writing = flat(shots / "demo-writing-scroll0.png", PAPER)
-writing.crop((500, 520, 2010, 1130)).save(out / f"detail-writing{SUFFIX}.webp", "WEBP", quality=90, method=6)
-print("detail-writing" + SUFFIX, (1510, 610))
-window("demo-binder-scroll0.png", "demo-sidebar-binder.png", "shot-binder")
+writing = flat(shots / "demo-writing.png", PAPER)
+writing.crop((530, 645, 2040, 1205)).save(out / f"detail-writing{SUFFIX}.webp", "WEBP", quality=90, method=6)
+print("detail-writing" + SUFFIX, (1510, 560))
+window("demo-binder.png", "demo-sidebar-binder.png", "shot-binder")
 
 # The board as a strip: its six columns and the row above them, without the sidebar or the binder's header.
 board = flat(shots / "demo-board.png", PAPER)
 board.crop((490, 330, 4150, 1180)).save(out / f"shot-board{SUFFIX}.webp", "WEBP", quality=90, method=6)
 print("shot-board" + SUFFIX, (3660, 850))
-window("demo-writing-scroll0.png", "demo-sidebar-writing.png", "shot-writing")
+window("demo-writing.png", "demo-sidebar-writing.png", "shot-writing")
 
 # The graph sits on its own dark card in both appearances: the light run trims the margin around it.
 if DARK:

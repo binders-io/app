@@ -41,7 +41,11 @@ python3 scripts/make-site-shots.py /tmp/binders-shots site/assets
 python3 scripts/make-site-shots.py /tmp/binders-shots-dark site/assets
 ```
 
-The demo data is dated relative to the day it is rendered, so the dates in the pictures move with it. The landing page no
+The demo data is dated relative to the moment it is rendered, so the dates and times in the pictures move with it:
+rendered at dawn, the messages say 12:36 AM. To render a weekday afternoon, run the Debug build (ad hoc signed, so it
+takes an inserted library) under libfaketime (`brew install libfaketime`), for example
+`DYLD_INSERT_LIBRARIES=/opt/homebrew/lib/faketime/libfaketime.1.dylib DYLD_FORCE_FLAT_NAMESPACE=1 FAKETIME="@2026-12-04 14:40:00"`
+before the commands above. The landing page no
 longer carries the old Ask demo; `main.js` still has its code for any page that uses it. Never use the Settings pages from
 these runs on the site: they show the path the app is running from on the Mac that rendered them.
 
