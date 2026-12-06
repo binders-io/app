@@ -966,7 +966,7 @@ struct AssigneeChip: View {
     var body: some View {
         TimelineView(.periodic(from: .now, by: 30)) { context in
             let minutes = expires.flatMap { $0 > context.date && isAgent ? max(1, Int($0.timeIntervalSince(context.date) / 60)) : nil }
-            // In a narrow column: the agent without its repository ("Claude Code · harbor-web"), then without the time
+            // In a narrow column: the agent without its repository ("Claude Code · wrenfield-web"), then without the time
             // left, before its name is cut short.
             let short = name.components(separatedBy: " · ").first ?? name
             ViewThatFits(in: .horizontal) {

@@ -958,7 +958,7 @@ enum SelfTest {
             return await drawSelfTest(page: page, to: URL(fileURLWithPath: out), colour: value("--colour").flatMap { Int($0) }, size: value("--size"))
         }
         if let directory = value("--selftest-board-serve") {
-            // The app's side of real agents on the Harbor board in a throwaway folder, drawing the board as it changes.
+            // The app's side of real agents on the Wrenfield board in a throwaway folder, drawing the board as it changes.
             let size = NSSize(width: Double(value("--width") ?? "") ?? 1600, height: Double(value("--height") ?? "") ?? 1000)
             return await boardServe(to: URL(fileURLWithPath: directory), empty: args.contains("--empty-board"), size: size,
                                     keep: args.contains("--keep"))
@@ -991,9 +991,9 @@ enum SelfTest {
                 print("\(passed ? "PASS" : "FAIL"): \(label)")
                 if !passed { failures += 1 }
             }
-            guard let harbor = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
+            guard let wrenfield = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
             let note = NoteItem(text: "# Pricing table plan\n\nRebuild the comparison table with annual plans. #pricing #q4/launch\n\n- [ ] Check the discount with finance")
-            note.binderID = harbor.id
+            note.binderID = wrenfield.id
             note.properties = NoteProperties(status: "Draft", owner: "Priya", due: Calendar.current.startOfDay(for: Date()))
             Store.shared.insert(note)
             func list(_ text: String) -> [[String: Any]] { (try? JSONSerialization.jsonObject(with: Data(text.utf8)) as? [[String: Any]]) ?? [] }
@@ -1012,8 +1012,8 @@ enum SelfTest {
             Store.shared.save()
             let inQuiet = list((try? await MCPServer.call("list_notes", ["binder": "quiet BINDER", "limit": 1], knowledge: controller.knowledge, write: MCPServer.writeInApp(controller: controller))) ?? "")
             check(inQuiet.count == 1 && inQuiet.first?["title"] as? String == "Archive index", "list_notes lists a quiet binder's notes: \(inQuiet.count)")
-            let meetingsIn = list((try? await MCPServer.call("list_meetings", ["binder": harbor.name, "limit": 1], knowledge: controller.knowledge, write: MCPServer.writeInApp(controller: controller))) ?? "")
-            check(meetingsIn.count == 1 && meetingsIn.first?["binder"] as? String == harbor.name, "list_meetings lists a binder's meetings")
+            let meetingsIn = list((try? await MCPServer.call("list_meetings", ["binder": wrenfield.name, "limit": 1], knowledge: controller.knowledge, write: MCPServer.writeInApp(controller: controller))) ?? "")
+            check(meetingsIn.count == 1 && meetingsIn.first?["binder"] as? String == wrenfield.name, "list_meetings lists a binder's meetings")
             var refused = 0
             for tool in ["list_notes", "list_meetings"] {
                 do { _ = try await MCPServer.call(tool, ["binder": "No such binder"], knowledge: controller.knowledge, write: MCPServer.writeInApp(controller: controller)) }
@@ -1022,7 +1022,7 @@ enum SelfTest {
             check(refused == 2, "a binder that doesn't exist is an error, rather than every binder's notes and meetings")
 
             let navigation = HubNavigation()
-            navigation.binderID = harbor.id
+            navigation.binderID = wrenfield.id
             navigation.selection = .binder
             navigation.pendingBinderTab = .notes
             navigation.pendingNoteID = note.id
@@ -1056,7 +1056,7 @@ enum SelfTest {
                                             windowNumber: window.windowNumber, context: nil, characters: "\r", charactersIgnoringModifiers: "\r",
                                             isARepeat: false, keyCode: 36) { window.sendEvent(enter) }
             try? await Task.sleep(for: .milliseconds(600))
-            check(navigation.selection == .binder && navigation.binderID == harbor.id && navigation.switcher == nil,
+            check(navigation.selection == .binder && navigation.binderID == wrenfield.id && navigation.switcher == nil,
                   "typing #pric in ⌘O and Return opens the tagged note")
 
             navigation.selection = .today
@@ -1286,7 +1286,7 @@ enum SelfTest {
             let sample = #"""
 # Launch checklist
 
-Everything that has to be true before **Harbor** ships on the 28th. See [the plan](https://example.com), and forget ~~the old date~~.
+Everything that has to be true before **Wrenfield** ships on the 28th. See [the plan](https://example.com), and forget ~~the old date~~.
 
 ## Before Friday
 - [x] Confirm the annual discount with finance
@@ -1320,7 +1320,7 @@ open reports/import.html
                 }
                 guard let editor = find(root) else { return }
                 editor.window?.makeFirstResponder(editor)
-                editor.setSelectedRange(NSRange(location: (sample as NSString).range(of: "Harbor").location, length: 0))
+                editor.setSelectedRange(NSRange(location: (sample as NSString).range(of: "Wrenfield").location, length: 0))
             }
             print("EDITOR_SHOT_DONE")
             return 0
@@ -2083,7 +2083,7 @@ open reports/import.html
         return failures == 0 ? 0 : 1
     }
 
-    /// Plays the running app for real agents on the Harbor board in a throwaway folder (BINDERS_DATA_DIR). `Binders --mcp`
+    /// Plays the running app for real agents on the Wrenfield board in a throwaway folder (BINDERS_DATA_DIR). `Binders --mcp`
     /// there leaves each write in the inbox and waits; this performs them one at a time, as the app does. One window shows
     /// the board the whole time and is drawn to `board-NNNN.png` after each change; a question, a finished card and a new
     /// note are also drawn on their own. `events.jsonl` says who did what, when. You act through files in the folder:
@@ -2094,8 +2094,8 @@ open reports/import.html
         let controller = DictationController()
         // `--keep` opens a folder from an earlier run as it is, to draw more of it.
         let seeded = keep ? true : await DemoData.seed(knowledge: controller.knowledge)
-        guard seeded, let harbor = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
-        if empty { controller.board.cards(in: harbor.id).forEach { controller.board.delete($0) } }
+        guard seeded, let wrenfield = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
+        if empty { controller.board.cards(in: wrenfield.id).forEach { controller.board.delete($0) } }
         let manager = FileManager.default, inbox = InboxCommands.directory
         try? manager.createDirectory(at: inbox, withIntermediateDirectories: true)
         try? manager.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -2110,7 +2110,7 @@ open reports/import.html
                 .environment(AppSettings.shared).modelContainer(Store.shared.container)
         }
         let navigation = HubNavigation()
-        navigation.binderID = harbor.id
+        navigation.binderID = wrenfield.id
         navigation.selection = .binder
         navigation.pendingBinderTab = .board
         let window = NSWindow(contentRect: NSRect(origin: .zero, size: size), styleMask: [.titled, .fullSizeContentView],
@@ -2189,7 +2189,7 @@ open reports/import.html
                 }
                 if result.ok, request.action == "add_note", let id = result.id.flatMap(UUID.init(uuidString:)) {
                     let notes = HubNavigation()
-                    notes.binderID = harbor.id
+                    notes.binderID = wrenfield.id
                     notes.selection = .binder
                     notes.pendingBinderTab = .notes
                     notes.pendingNoteID = id
@@ -2204,7 +2204,7 @@ open reports/import.html
                     await asYou("update_task", ["id": String(file.dropFirst(8)), "column": "done"])
                 } else if file.hasPrefix("note-"), let id = UUID(uuidString: String(file.dropFirst(5))) {
                     let notes = HubNavigation()
-                    notes.binderID = harbor.id
+                    notes.binderID = wrenfield.id
                     notes.selection = .binder
                     notes.pendingBinderTab = .notes
                     notes.pendingNoteID = id
@@ -2280,7 +2280,7 @@ open reports/import.html
             if text == "pair" {
                 await printPairing()
             } else if text.hasPrefix("todo-in "), let bar = text.firstIndex(of: "|") {
-                // "todo-in Harbor launch|call Sam": a to-do in a named binder.
+                // "todo-in Wrenfield launch|call Sam": a to-do in a named binder.
                 let binder = String(text[text.index(text.startIndex, offsetBy: 8)..<bar])
                 let result = await InboxCommands.perform(InboxRequest(action: "add_todo", fields: ["text": String(text[text.index(after: bar)...]), "binder": binder]), controller: controller)
                 print("TODO: \(result.ok ? result.message : result.error ?? "failed")")
@@ -2294,7 +2294,7 @@ open reports/import.html
                 // "ask Fix the import|Which staging database?": an agent takes the card that starts so and asks you.
                 let title = String(text[text.index(text.startIndex, offsetBy: 4)..<bar])
                 if let card = controller.board.cards(in: nil).first(where: { $0.title.hasPrefix(title) }) {
-                    let agent = ["id": card.id.uuidString, "actor": "Claude Code · harbor-web", "actor_kind": BoardActor.Kind.agent.rawValue]
+                    let agent = ["id": card.id.uuidString, "actor": "Claude Code · wrenfield-web", "actor_kind": BoardActor.Kind.agent.rawValue]
                     _ = await InboxCommands.perform(InboxRequest(action: "claim_task", fields: agent), controller: controller)
                     let question = agent.merging(["text": String(text[text.index(after: bar)...])]) { a, _ in a }
                     let result = await InboxCommands.perform(InboxRequest(action: "ask_on_task", fields: question), controller: controller)
@@ -2712,20 +2712,20 @@ open reports/import.html
             print("\(passed ? "PASS" : "FAIL"): \(label)")
             if !passed { failures += 1 }
         }
-        guard let harbor = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
+        guard let wrenfield = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
 
         // What a title means.
         if case .meeting = LinkTargets.resolve("launch readiness REVIEW") { check(true, "a link finds a meeting by its title, whatever the case") }
         else { check(false, "a link finds a meeting by its title, whatever the case") }
-        if case .binder = LinkTargets.resolve("Harbor launch") { check(true, "and a binder by its name") } else { check(false, "and a binder by its name") }
+        if case .binder = LinkTargets.resolve("Wrenfield launch") { check(true, "and a binder by its name") } else { check(false, "and a binder by its name") }
         if case .entity = LinkTargets.resolve("Tomás Ferreira") { check(true, "and a person from the knowledge graph") } else { check(false, "and a person from the knowledge graph") }
-        check(LinkTargets.resolve("An idea nobody wrote down") == nil && !LinkTargets.exists("An idea nobody wrote down") && LinkTargets.exists("Harbor launch"),
+        check(LinkTargets.resolve("An idea nobody wrote down") == nil && !LinkTargets.exists("An idea nobody wrote down") && LinkTargets.exists("Wrenfield launch"),
               "a link to nothing yet is known as one")
         check(LinkTargets.suggestions(for: "launch r").first == "Launch readiness review", "typing after [[ suggests the best match first")
 
         // Mentions, linked and not.
         let note = NoteItem(text: "# Launch follow-ups\n\nFrom the launch readiness review: see [[Pricing page walkthrough]] for the table.")
-        note.binderID = harbor.id
+        note.binderID = wrenfield.id
         Store.shared.insert(note)
         let notes = (try? Store.shared.context.fetch(FetchDescriptor<NoteItem>())) ?? []
         let meetings = (try? Store.shared.context.fetch(FetchDescriptor<MeetingRecord>())) ?? []
@@ -2739,39 +2739,39 @@ open reports/import.html
 
         // A link to nothing yet makes the note.
         let navigation = HubNavigation()
-        LinkTargets.open("An idea nobody wrote down", from: harbor.id, in: navigation)
+        LinkTargets.open("An idea nobody wrote down", from: wrenfield.id, in: navigation)
         let made = ((try? Store.shared.context.fetch(FetchDescriptor<NoteItem>())) ?? []).first { $0.title == "An idea nobody wrote down" }
-        check(made != nil && made?.binderID == harbor.id && navigation.pendingNoteID == made?.id && navigation.selection == .binder,
+        check(made != nil && made?.binderID == wrenfield.id && navigation.pendingNoteID == made?.id && navigation.selection == .binder,
               "clicking a link to nothing makes a note of that name and opens it")
 
         // A heading or block in a note: the note, opened there. Never a note named "…#Heading".
         func allNotes() -> [NoteItem] { (try? Store.shared.context.fetch(FetchDescriptor<NoteItem>())) ?? [] }
         let plan = NoteItem(text: "# Rollout plan\n\nIntro.\n\n" + String(repeating: "A line to scroll past.\n", count: 60)
                             + "\n## Risks: what could slip\n\nVendor is late. ^vendor\n")
-        plan.binderID = harbor.id
+        plan.binderID = wrenfield.id
         Store.shared.insert(plan)
         if case .note(let found) = LinkTargets.resolve("rollout PLAN#Risks what could slip"), found.id == plan.id { check(true, "a link to a heading finds its note") }
         else { check(false, "a link to a heading finds its note") }
         check(LinkTargets.exists("Rollout plan#Anything") && LinkTargets.exists("#Anything"), "and isn't shown as a link to nothing")
         let toHeading = HubNavigation()
-        LinkTargets.open("Rollout plan#Risks what could slip", from: harbor.id, in: toHeading)
+        LinkTargets.open("Rollout plan#Risks what could slip", from: wrenfield.id, in: toHeading)
         check(toHeading.pendingNoteID == plan.id && toHeading.pendingNotePlace == "Risks what could slip", "opening it opens the note at the heading")
         let toBlock = HubNavigation()
-        LinkTargets.open("Rollout plan#^vendor", from: harbor.id, in: toBlock)
+        LinkTargets.open("Rollout plan#^vendor", from: wrenfield.id, in: toBlock)
         check(toBlock.pendingNoteID == plan.id && toBlock.pendingNotePlace == "^vendor", "and a block at the block")
         let toTitle = HubNavigation()
-        LinkTargets.open("Rollout plan", from: harbor.id, in: toTitle)
+        LinkTargets.open("Rollout plan", from: wrenfield.id, in: toTitle)
         check(toTitle.pendingNoteID == plan.id && toTitle.pendingNotePlace == nil, "a plain link opens the note at the top")
-        LinkTargets.open("A plan nobody wrote#Budget", from: harbor.id, in: HubNavigation())
+        LinkTargets.open("A plan nobody wrote#Budget", from: wrenfield.id, in: HubNavigation())
         check(allNotes().contains { $0.title == "A plan nobody wrote" } && !allNotes().contains { $0.title.contains("#Budget") },
               "a link to a heading in a note that doesn't exist makes the note, named without the heading")
         let counted = allNotes().count
-        LinkTargets.open("#Risks", from: harbor.id, in: HubNavigation())
+        LinkTargets.open("#Risks", from: wrenfield.id, in: HubNavigation())
         check(allNotes().count == counted, "a link to a heading in the same note makes nothing")
 
         // Files: opened, never made into notes.
         let missingFile = HubNavigation()
-        LinkTargets.open("minutes.pdf", from: harbor.id, in: missingFile)
+        LinkTargets.open("minutes.pdf", from: wrenfield.id, in: missingFile)
         check(allNotes().count == counted && missingFile.pendingNoteID == nil, "a link to a missing file makes no note")
         check(!LinkTargets.exists("minutes.pdf"), "and shows as missing")
         try? FileManager.default.createDirectory(at: Attachments.folder, withIntermediateDirectories: true)
@@ -2835,7 +2835,7 @@ open reports/import.html
 
         // "Mentioned in" on the meeting, as the window shows it.
         let hub = HubNavigation()
-        hub.binderID = harbor.id
+        hub.binderID = wrenfield.id
         hub.selection = .binder
         hub.pendingBinderTab = .meetings
         hub.pendingMeetingID = meetings.first { $0.title == DemoData.meetingTitle }?.id
@@ -2852,7 +2852,7 @@ open reports/import.html
             .modelContainer(Store.shared.container), size: NSSize(width: 1300, height: 900), name: "links-note", directory: directory)
         // A note opened from a link to its heading has the cursor there.
         let opening = HubNavigation()
-        opening.binderID = harbor.id
+        opening.binderID = wrenfield.id
         opening.selection = .binder
         opening.pendingBinderTab = .notes
         opening.pendingNoteID = plan.id
@@ -2878,12 +2878,12 @@ open reports/import.html
         let faq = NoteItem(text: "# Pricing FAQ\n\nSee [[Pricing FAQ#Refunds]] below.\n\n## Refunds\n\nWithin 30 days.")
         let sales = NoteItem(text: "# Sales notes\n\nAsk about [[Pricing FAQ]], [[pricing faq|the FAQ]] and [[Pricing FAQ#Refunds]]. Not `[[Pricing FAQ]]`.")
         for item in [faq, sales] {
-            item.binderID = harbor.id
+            item.binderID = wrenfield.id
             Store.shared.insert(item)
         }
         let review = meetings.first { $0.title == DemoData.meetingTitle }
         review?.userNotes += "\n\nFollow up on [[Pricing FAQ]]."
-        let card = TaskCard(title: "Answer refund questions", binderID: harbor.id)
+        let card = TaskCard(title: "Answer refund questions", binderID: wrenfield.id)
         card.details = "Use [[Pricing FAQ#Refunds]]."
         Store.shared.insert(card)
         var renames: [LinkRename] = []
@@ -2952,7 +2952,7 @@ open reports/import.html
 
         // Nothing changes while something else goes by the old name, or for a title that can't go in a link.
         let reviewLink = NoteItem(text: "# Prep\n\nRead [[\(DemoData.meetingTitle)]] first.")
-        reviewLink.binderID = harbor.id
+        reviewLink.binderID = wrenfield.id
         Store.shared.insert(reviewLink)
         check(LinkTargets.renameLinks(from: DemoData.meetingTitle, to: "Launch review v2") == nil && reviewLink.text.contains("[[\(DemoData.meetingTitle)]]"),
               "links stay while something else still has the old name")
@@ -3033,15 +3033,15 @@ open reports/import.html
         let returnKey = ("\r", UInt16(36)), downKey = (String(UnicodeScalar(0xF701)!), UInt16(125)), escapeKey = ("\u{1b}", UInt16(53))
         try? await Task.sleep(for: .milliseconds(800))
 
-        let harbor = Store.shared.binders().first { $0.name == DemoData.binderName }
+        let wrenfield = Store.shared.binders().first { $0.name == DemoData.binderName }
         await open(.open)
         capture(hosting, name: "switcher-recent", directory: directory)
         await type("launch rev")
         capture(hosting, name: "switcher-launch", directory: directory)
         key(returnKey.0, code: returnKey.1)
         try? await Task.sleep(for: .milliseconds(600))
-        check(navigation.switcher == nil && navigation.selection == .binder && navigation.binderID == harbor?.id,
-              "typing “launch rev” and Return opens the launch review in Harbor launch")
+        check(navigation.switcher == nil && navigation.selection == .binder && navigation.binderID == wrenfield?.id,
+              "typing “launch rev” and Return opens the launch review in Wrenfield launch")
 
         await open(.commands)
         await type("sett ai")
@@ -3075,13 +3075,13 @@ open reports/import.html
     private static func renderDemoShots(to directory: URL, controller: DictationController) async {
         let size = NSSize(width: 1120, height: 760)
         let binders = Store.shared.binders()
-        let harbor = binders.first { $0.name == DemoData.binderName } ?? Store.shared.defaultBinder()
+        let wrenfield = binders.first { $0.name == DemoData.binderName } ?? Store.shared.defaultBinder()
         let meetings = (try? Store.shared.context.fetch(FetchDescriptor<MeetingRecord>())) ?? []
         let review = meetings.first { $0.title == DemoData.meetingTitle }
 
         func hub(_ configure: (HubNavigation) -> Void) -> some View {
             let navigation = HubNavigation()
-            navigation.binderID = harbor.id
+            navigation.binderID = wrenfield.id
             configure(navigation)
             return HubView()
                 .environment(controller)
@@ -3100,22 +3100,22 @@ open reports/import.html
         await render(hub { $0.selection = .binder; $0.pendingBinderTab = .meetings; $0.pendingMeetingID = review?.id },
                      size: size, name: "demo-meeting", directory: directory)
         let notes = (try? Store.shared.context.fetch(FetchDescriptor<NoteItem>())) ?? []
-        let digested = notes.first { $0.binderID == harbor.id && !$0.digest.isEmpty }
+        let digested = notes.first { $0.binderID == wrenfield.id && !$0.digest.isEmpty }
         await render(hub { $0.selection = .binder; $0.pendingBinderTab = .notes; $0.pendingNoteID = digested?.id },
                      size: size, name: "demo-note", directory: directory)
         // Wide enough for all six columns, and short, as the site shows the board as a strip.
         await render(hub { $0.selection = .binder; $0.pendingBinderTab = .board }, size: NSSize(width: 2080, height: 600), name: "demo-board", directory: directory)
-        if let blocked = controller.board.cards(in: harbor.id).first(where: { $0.column == .blocked }) {
+        if let blocked = controller.board.cards(in: wrenfield.id).first(where: { $0.column == .blocked }) {
             await render(CardDetailView(card: blocked).environment(controller).environment(HubNavigation()).modelContainer(Store.shared.container),
                          size: NSSize(width: CardLayout.defaultWidth, height: CardLayout.defaultHeight), name: "demo-card", directory: directory)
         }
         // Adding to-dos to the board: the launch's open to-dos without a card, two of them ticked.
-        let carded = Set(controller.board.cards(in: harbor.id).compactMap(\.sourceRef))
-        let waiting = TaskCollector.collect(meetings: meetings.filter { $0.binderID == harbor.id }, notes: notes.filter { $0.binderID == harbor.id },
-                                            commitments: Store.shared.commitments().filter { $0.binderID == harbor.id },
+        let carded = Set(controller.board.cards(in: wrenfield.id).compactMap(\.sourceRef))
+        let waiting = TaskCollector.collect(meetings: meetings.filter { $0.binderID == wrenfield.id }, notes: notes.filter { $0.binderID == wrenfield.id },
+                                            commitments: Store.shared.commitments().filter { $0.binderID == wrenfield.id },
                                             openMeeting: { _ in }, openNote: { _ in })
             .filter { !$0.done && !carded.contains($0.ref) }
-        await render(TodoPickerSheet(binder: harbor, todos: waiting, chosen: Set(waiting.prefix(2).map(\.ref)))
+        await render(TodoPickerSheet(binder: wrenfield, todos: waiting, chosen: Set(waiting.prefix(2).map(\.ref)))
                         .environment(controller).modelContainer(Store.shared.container),
                      size: NSSize(width: 560, height: 640), name: "demo-add-todos", directory: directory)
         await render(hub { $0.selection = .writing }, size: size, name: "demo-writing", directory: directory)
@@ -3133,7 +3133,7 @@ open reports/import.html
 
         for (suffix, section) in [("home", HubSection.home), ("binder", .binder), ("writing", .writing), ("knowledge", .knowledge)] {
             let navigation = HubNavigation()
-            navigation.binderID = harbor.id
+            navigation.binderID = wrenfield.id
             navigation.selection = section
             await render(HubSidebar()
                 .environment(controller)

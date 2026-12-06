@@ -19,9 +19,9 @@ final class FuzzyMatchTests: XCTestCase {
     }
 
     func testRanksTheWayPeopleExpect() {
-        let titles = ["Draft the changelog post", "Launch readiness review", "Pricing page walkthrough", "Harbor launch"]
+        let titles = ["Draft the changelog post", "Launch readiness review", "Pricing page walkthrough", "Wrenfield launch"]
         XCTAssertEqual(best("launch", titles), "Launch readiness review", "a title that starts with it beats one that only contains it")
-        XCTAssertEqual(best("hl", titles), "Harbor launch", "word starts")
+        XCTAssertEqual(best("wl", titles), "Wrenfield launch", "word starts")
         XCTAssertEqual(best("pric", titles), "Pricing page walkthrough")
         XCTAssertEqual(best("launch rev", titles), "Launch readiness review", "spaces are fine")
         XCTAssertEqual(best("chg", ["Change the logo", "Draft the changelog post"]), "Change the logo", "earlier and together")

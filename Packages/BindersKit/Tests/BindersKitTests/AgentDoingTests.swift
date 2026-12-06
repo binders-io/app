@@ -173,7 +173,7 @@ final class WorkStreamsDoingTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
     private func card(_ title: String, _ who: String, doing: String? = nil, minutesAgo: Double = 10) -> WorkStreams.Card {
-        WorkStreams.Card(title: title, binder: "Harbor launch", column: .inProgress, assignee: who, assigneeIsAgent: who != "You",
+        WorkStreams.Card(title: title, binder: "Wrenfield launch", column: .inProgress, assignee: who, assigneeIsAgent: who != "You",
                          updated: now.addingTimeInterval(-minutesAgo * 60), doing: doing)
     }
 

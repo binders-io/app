@@ -43,14 +43,14 @@ extension SelfTest {
         let controller = DictationController()
         let general = store.defaultBinder()
         // Shared with the team, so the test can show a conversation filed there stays on this Mac.
-        let harbor = BinderRecord(name: "Harbor launch", colorIndex: 1)
-        harbor.sharedWithTeam = true
-        store.insert(harbor)
+        let wrenfield = BinderRecord(name: "Wrenfield launch", colorIndex: 1)
+        wrenfield.sharedWithTeam = true
+        store.insert(wrenfield)
         let garden = BinderRecord(name: "Garden", colorIndex: 4)
         store.insert(garden)
-        for (text, binder) in [("# Launch pricing\n\nBeta customers, plan names and the launch email.", harbor),
-                               ("# Support rota for launch day\n\nWho answers the inbox on launch day.", harbor),
-                               ("# Launch date\n\nHarbor launches to everyone on November 12, a week after the beta closes on November 5.", harbor),
+        for (text, binder) in [("# Launch pricing\n\nBeta customers, plan names and the launch email.", wrenfield),
+                               ("# Support rota for launch day\n\nWho answers the inbox on launch day.", wrenfield),
+                               ("# Launch date\n\nWrenfield launches to everyone on November 12, a week after the beta closes on November 5.", wrenfield),
                                ("# Tomatoes\n\nWhen to plant them out, and the raised beds.", garden)] {
             let note = NoteItem(text: text)
             note.binderID = binder.id
@@ -80,7 +80,7 @@ extension SelfTest {
             check((hello["features"] as? [String])?.contains(ConversationPayload.feature) == true
                   && (hello["features"] as? [String])?.contains(ConversationSuggestion.feature) == true, "the Mac says it takes conversations and has suggestions")
 
-            // Three minutes about the Harbor launch, with a promise each way.
+            // Three minutes about the Wrenfield launch, with a promise each way.
             let conversation = Self.conversationFixture()
             for _ in 0..<2 {
                 let reply = try await phone.request(ConversationPayload.method, conversation.jsonObject()) as? [String: Any]
@@ -163,10 +163,10 @@ extension SelfTest {
             let mine = tasks.filter { $0.owner == TranscriptSegment.you && $0.text.localizedCaseInsensitiveContains("pricing") }
             check(!mine.isEmpty, "your promise is a to-do: \(tasks.map { "\($0.owner ?? "?") — \($0.text)" })")
             let binderName = store.binder(first.binderID)?.name ?? "?"
-            if first.binderID == harbor.id {
-                check(true, "filed in Harbor launch (\(first.routingReason ?? "no reason given"))")
+            if first.binderID == wrenfield.id {
+                check(true, "filed in Wrenfield launch (\(first.routingReason ?? "no reason given"))")
             } else {
-                info("filed in \(binderName), not Harbor launch (\(first.routingReason ?? "no reason given"))")
+                info("filed in \(binderName), not Wrenfield launch (\(first.routingReason ?? "no reason given"))")
             }
             check(!first.sharedWithTeam, "never shared with the team, even in a shared binder")
 
@@ -190,8 +190,8 @@ extension SelfTest {
                 _ = try await phone.request(ConversationSuggestion.actMethod, ["id": answer.id, "action": "dismiss"])
                 check(first.suggestions.first { $0.id == answer.id }?.status == .dismissed, "no from the phone is kept")
             }
-            controller.team.setShared(harbor, true)
-            store.move(first, to: harbor)
+            controller.team.setShared(wrenfield, true)
+            store.move(first, to: wrenfield)
             check(!first.sharedWithTeam, "still not shared after sharing its binder again and moving it there")
 
             let small = record(blip.id)
@@ -318,10 +318,10 @@ extension SelfTest {
         return failures == 0 ? 0 : 1
     }
 
-    /// Two people on the fictional Harbor launch, about three minutes, as the iPhone would send it.
+    /// Two people on the fictional Wrenfield launch, about three minutes, as the iPhone would send it.
     static func conversationFixture() -> ConversationPayload {
         let lines: [(String, String)] = [
-            ("Speaker 2", "Hey, have you got a minute? It's about the Harbor launch email."),
+            ("Speaker 2", "Hey, have you got a minute? It's about the Wrenfield launch email."),
             ("Speaker 1", "Sure. Where did we land on pricing for the beta customers?"),
             ("Speaker 2", "We agreed they keep their current price for a year, and then they move to the annual plan with the fifteen percent discount."),
             ("Speaker 1", "Good, that's simple to explain. And the plan names are final? Starter, Team and Business?"),
@@ -334,7 +334,7 @@ extension SelfTest {
             ("Speaker 2", "Great. One more thing, the import test with the big customer file still fails on the dates."),
             ("Speaker 1", "Then we keep the import out of the launch email until it passes. No promises we can't keep."),
             ("Speaker 2", "Agreed. I'll tell the team in the standup tomorrow."),
-            ("Speaker 1", "Thanks. Oh, and when is the Harbor launch date again? I keep forgetting."),
+            ("Speaker 1", "Thanks. Oh, and when is the Wrenfield launch date again? I keep forgetting."),
             ("Speaker 2", "No idea, I'd have to look it up."),
             ("Speaker 1", "Fine, let's check in again on Thursday afternoon."),
         ]

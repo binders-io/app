@@ -8,17 +8,17 @@ final class AgentChatTests: XCTestCase {
 
         **Waiting on you**
         • Post on LinkedIn: the drafts are ready.
-        • Show HN: run `harbor update web` first.
+        • Show HN: run `wrenfield update web` first.
 
         ## Next
         1. Rebuild the CLI
-        2) Update Harbor
+        2) Update Wrenfield
           - nested
         > a quote
         > that goes on
 
         ```
-        harbor update emails
+        wrenfield update emails
         ```
         ---
         """
@@ -26,13 +26,13 @@ final class AgentChatTests: XCTestCase {
             .paragraph("No agent is working on anything right now."),
             .paragraph("**Waiting on you**"),
             .bullet(depth: 0, "Post on LinkedIn: the drafts are ready."),
-            .bullet(depth: 0, "Show HN: run `harbor update web` first."),
+            .bullet(depth: 0, "Show HN: run `wrenfield update web` first."),
             .heading(level: 2, "Next"),
             .numbered(depth: 0, number: "1.", "Rebuild the CLI"),
-            .numbered(depth: 0, number: "2.", "Update Harbor"),
+            .numbered(depth: 0, number: "2.", "Update Wrenfield"),
             .bullet(depth: 1, "nested"),
             .quote("a quote\nthat goes on"),
-            .code("harbor update emails"),
+            .code("wrenfield update emails"),
             .rule,
         ])
     }

@@ -186,19 +186,19 @@ final class ConversationPromptTests: XCTestCase {
     }
 
     func testRoutingPicksABinderByItsName() {
-        let names = ["General", "Harbor launch", "Café"]
-        XCTAssertEqual(ConversationPrompts.parseRouting("BINDER: harbor launch\nREASON: talks about the launch email", names: names).binder, "Harbor launch")
+        let names = ["General", "Wrenfield launch", "Café"]
+        XCTAssertEqual(ConversationPrompts.parseRouting("BINDER: wrenfield launch\nREASON: talks about the launch email", names: names).binder, "Wrenfield launch")
         XCTAssertEqual(ConversationPrompts.parseRouting("**BINDER:** \"Cafe\"\nREASON: the menu", names: names).binder, "Café")
-        XCTAssertEqual(ConversationPrompts.parseRouting("BINDER: Harbor launch\nREASON: the launch", names: names).reason, "the launch")
+        XCTAssertEqual(ConversationPrompts.parseRouting("BINDER: Wrenfield launch\nREASON: the launch", names: names).reason, "the launch")
         XCTAssertNil(ConversationPrompts.parseRouting("BINDER: none\nREASON: small talk", names: names).binder)
         XCTAssertNil(ConversationPrompts.parseRouting("BINDER: Groceries", names: names).binder)
-        XCTAssertNil(ConversationPrompts.parseRouting("I think it belongs in Harbor launch.", names: names).binder)
+        XCTAssertNil(ConversationPrompts.parseRouting("I think it belongs in Wrenfield launch.", names: names).binder)
     }
 
     func testTheRoutingPromptListsTheBindersWithTheirTitles() {
-        let prompt = ConversationPrompts.routingUserPrompt(binders: [.init(name: "Harbor launch", titles: ["Launch review"])],
+        let prompt = ConversationPrompts.routingUserPrompt(binders: [.init(name: "Wrenfield launch", titles: ["Launch review"])],
                                                            title: "Pricing", summary: "Beta pricing for a year.")
-        XCTAssertTrue(prompt.contains("- Harbor launch\n  - Launch review"))
+        XCTAssertTrue(prompt.contains("- Wrenfield launch\n  - Launch review"))
         XCTAssertTrue(prompt.contains("The conversation: Pricing"))
     }
 }
@@ -278,26 +278,26 @@ final class ConversationSuggestionTests: XCTestCase {
     }
 
     func testQuestionsAreParsed() {
-        let output = "Q: When does the Harbor launch go live?\n- Q: What price did we agree for beta customers?\nQ: ok?\nQ: When does the Harbor launch go live?"
-        XCTAssertEqual(SuggestionPrompts.parseQuestions(output), ["When does the Harbor launch go live?", "What price did we agree for beta customers?"])
+        let output = "Q: When does the Wrenfield launch go live?\n- Q: What price did we agree for beta customers?\nQ: ok?\nQ: When does the Wrenfield launch go live?"
+        XCTAssertEqual(SuggestionPrompts.parseQuestions(output), ["When does the Wrenfield launch go live?", "What price did we agree for beta customers?"])
         XCTAssertEqual(SuggestionPrompts.parseQuestions("NONE"), [])
     }
 
     func testAnAnswerIsOnlyAnAnswerWhenTheSourcesHoldOne() {
         XCTAssertNil(SuggestionPrompts.parseAnswer("NO ANSWER"))
         XCTAssertNil(SuggestionPrompts.parseAnswer("**No answer.**"))
-        XCTAssertEqual(SuggestionPrompts.parseAnswer("Harbor launches on November 12 [1]."), "Harbor launches on November 12 [1].")
+        XCTAssertEqual(SuggestionPrompts.parseAnswer("Wrenfield launches on November 12 [1]."), "Wrenfield launches on November 12 [1].")
     }
 
     func testSuggestionsKeepTheirIdsAndTravelAsJSON() {
-        let card = ConversationSuggestion(conversation: conversation, kind: .card, text: "send the deck", binder: "Harbor launch", todo: "meeting:x:1")
-        let again = ConversationSuggestion(conversation: conversation, kind: .card, text: "Send the deck.", binder: "Harbor launch", todo: "meeting:x:1")
+        let card = ConversationSuggestion(conversation: conversation, kind: .card, text: "send the deck", binder: "Wrenfield launch", todo: "meeting:x:1")
+        let again = ConversationSuggestion(conversation: conversation, kind: .card, text: "Send the deck.", binder: "Wrenfield launch", todo: "meeting:x:1")
         XCTAssertEqual(card.id, again.id, "the same offer made twice is the same offer")
-        let answer = ConversationSuggestion(conversation: conversation, kind: .answer, text: "When is the launch?", binder: "Harbor launch",
+        let answer = ConversationSuggestion(conversation: conversation, kind: .answer, text: "When is the launch?", binder: "Wrenfield launch",
                                             answer: "November 12 [1].", sources: ["Launch date"])
         XCTAssertNotEqual(card.id, answer.id)
         XCTAssertEqual(ConversationSuggestion.decodeList(ConversationSuggestion.encodeList([card, answer])), [card, answer])
-        XCTAssertEqual(card.notification.title, "Put this on the Harbor launch board?")
+        XCTAssertEqual(card.notification.title, "Put this on the Wrenfield launch board?")
         XCTAssertEqual(answer.notification.title, "You asked: When is the launch?")
     }
 }

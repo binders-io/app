@@ -5,7 +5,7 @@ final class WorkStreamsTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
     private func card(_ title: String, _ column: BoardColumn, _ who: String? = nil, agent: Bool = true, for meantFor: String? = nil,
                       question: String? = nil, minutesAgo: Double = 10, finishedMinutesAgo: Double? = nil) -> WorkStreams.Card {
-        WorkStreams.Card(title: title, binder: "Harbor launch", column: column, assignee: who, assigneeIsAgent: agent && who != nil,
+        WorkStreams.Card(title: title, binder: "Wrenfield launch", column: column, assignee: who, assigneeIsAgent: agent && who != nil,
                          meantFor: meantFor, question: question, updated: now.addingTimeInterval(-minutesAgo * 60),
                          finished: finishedMinutesAgo.map { now.addingTimeInterval(-$0 * 60) })
     }
@@ -39,7 +39,7 @@ final class WorkStreamsTests: XCTestCase {
     }
 
     func testAQuestionNamesWhoAskedEvenOnACardNobodyHolds() {
-        let free = WorkStreams.Card(title: "Pick a launch date", binder: "Harbor launch", column: .blocked, question: "Tuesday or Thursday?",
+        let free = WorkStreams.Card(title: "Pick a launch date", binder: "Wrenfield launch", column: .blocked, question: "Tuesday or Thursday?",
                                     asker: "Pennant", updated: now)
         XCTAssertTrue(WorkStreams.digest([free], now: now).summary.hasPrefix("Pennant asks about “Pick a launch date”: Tuesday or Thursday?"))
     }
@@ -58,7 +58,7 @@ final class WorkStreamsTests: XCTestCase {
 final class WorkStreamsHeadlineTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
-    private func card(_ title: String, _ column: BoardColumn, _ who: String? = nil, binder: String = "Harbor launch",
+    private func card(_ title: String, _ column: BoardColumn, _ who: String? = nil, binder: String = "Wrenfield launch",
                       question: String? = nil) -> WorkStreams.Card {
         WorkStreams.Card(title: title, binder: binder, column: column, assignee: who, assigneeIsAgent: who != nil && who != "You",
                          question: question, updated: now, finished: column == .done ? now : nil)
@@ -68,7 +68,7 @@ final class WorkStreamsHeadlineTests: XCTestCase {
         var cards = [card("Update the pricing table", .blocked, "Cursor", question: "Annual discount?"),
                      card("Write onboarding email 5", .review, "Claude Code"),
                      card("Migrate billing", .done, "You")]
-        for index in 0..<12 { cards.append(card("A long card title number \(index) about the harbor launch plans", .inProgress, "Agent \(index)")) }
+        for index in 0..<12 { cards.append(card("A long card title number \(index) about the wrenfield launch plans", .inProgress, "Agent \(index)")) }
         let headline = WorkStreams.digest(cards, now: now).headline
         XCTAssertTrue(headline.hasPrefix("Cursor asks about “Update the pricing table”. “Write onboarding email 5” is ready for you to check."), headline)
         XCTAssertLessThanOrEqual(headline.count, 240)
@@ -106,9 +106,9 @@ final class WorkStreamsHeadlineTests: XCTestCase {
 
     func testCountsPerBinderBusiestFirst() {
         let digest = WorkStreams.digest([card("A", .inProgress, "Codex", binder: "Personal"),
-                                         card("B", .inProgress, "Codex", binder: "Harbor launch"),
-                                         card("C", .review, "Codex", binder: "Harbor launch")], now: now)
-        XCTAssertEqual(digest.byBinder.map(\.binder), ["Harbor launch", "Personal"])
+                                         card("B", .inProgress, "Codex", binder: "Wrenfield launch"),
+                                         card("C", .review, "Codex", binder: "Wrenfield launch")], now: now)
+        XCTAssertEqual(digest.byBinder.map(\.binder), ["Wrenfield launch", "Personal"])
         XCTAssertEqual(digest.byBinder.first?.reviews, 1)
     }
 

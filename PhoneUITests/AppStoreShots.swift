@@ -29,7 +29,7 @@ final class AppStoreShots: XCTestCase {
             app = launch(["-open", "capture", "-captureSource", "silence", "-processSample", "YES"])
             row = app.buttons.matching(identifier: "conversationRow").firstMatch
             XCTAssertTrue(row.waitForExistence(timeout: 20), "The sample didn't show up")
-            let written = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS[c] 'harbor launch'"), object: row)
+            let written = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS[c] 'wrenfield launch'"), object: row)
             XCTAssertEqual(XCTWaiter().wait(for: [written], timeout: 300), .completed, "It wasn't written down: \(row.label)")
         }
 
@@ -93,7 +93,7 @@ final class AppStoreShots: XCTestCase {
         pause(4)
         back(app)
         back(app)
-        open(app, "Harbor launch")
+        open(app, "Wrenfield launch")
         for tab in ["Board", "Meetings", "Notes", "To-dos"] {
             app.buttons[tab].firstMatch.tap()
             pause(2)

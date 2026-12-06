@@ -6,7 +6,7 @@ import BindersKit
 /// (`BINDERS_DATA_DIR`), never to the real store.
 @MainActor
 enum DemoData {
-    static let binderName = "Harbor launch"
+    static let binderName = "Wrenfield launch"
     static let meetingTitle = "Launch readiness review"
     /// Asked of the real knowledge pipeline for the site's examples.
     static let questions = [
@@ -61,7 +61,7 @@ enum DemoData {
             context.insert(record)
             return record
         }
-        let harbor = binder(binderName, color: 0, shared: true)
+        let wrenfield = binder(binderName, color: 0, shared: true)
         let research = binder("Customer research", color: 1)
         let hiring = binder("Hiring", color: 3)
         let general = store.defaultBinder()
@@ -89,11 +89,11 @@ enum DemoData {
             return record
         }
 
-        let review = meeting(meetingTitle, in: harbor, daysAgo: 1, hour: 14, minutes: 47, app: "Zoom",
+        let review = meeting(meetingTitle, in: wrenfield, daysAgo: 1, hour: 14, minutes: 47, app: "Zoom",
                     attendees: ["Jonas Lindqvist", "Priya Raman", "Tomás Ferreira"],
                     summary: """
                     ## Summary
-                    Harbor ships on the 28th if the onboarding emails and the pricing page land this week. Billing migration is done; the beta list is at 412 and the import tool still trips on large workspaces.
+                    Wrenfield ships on the 28th if the onboarding emails and the pricing page land this week. Billing migration is done; the beta list is at 412 and the import tool still trips on large workspaces.
 
                     ## Key points
                     - Onboarding emails are drafted; two of five still need a review from support.
@@ -122,7 +122,7 @@ enum DemoData {
                         ("Jonas Lindqvist", "Then the date stays the twenty-eighth, and we decide on Monday if anything slips."),
                         (TranscriptSegment.you, "I'll send you the final launch checklist by Friday so we can walk it on Monday."),
                     ])
-        _ = meeting("Pricing page walkthrough", in: harbor, daysAgo: 4, hour: 11, minutes: 32, app: "Microsoft Teams",
+        _ = meeting("Pricing page walkthrough", in: wrenfield, daysAgo: 4, hour: 11, minutes: 32, app: "Microsoft Teams",
                     attendees: ["Priya Raman", "Amara Osei"],
                     summary: """
                     ## Summary
@@ -177,23 +177,23 @@ enum DemoData {
              - [ ] Book the launch-day support rota
              """,
              digest: """
-             # Harbor launch checklist
+             # Wrenfield launch checklist
 
              ## Summary
-             Everything that has to be true before Harbor ships on the 28th, from emails to the import tool.
+             Everything that has to be true before Wrenfield ships on the 28th, from emails to the import tool.
 
              ## To-dos
              - [ ] Ask Tomás about running the 50k import test on staging
-             """, in: harbor, daysAgo: 0)
+             """, in: wrenfield, daysAgo: 0)
         note("""
-             Positioning ideas. Harbor is where handoffs stop getting lost. Not another inbox, not another tracker. The thing we keep hearing from customers like Orchard Labs is that nobody knows who promised what.
+             Positioning ideas. Wrenfield is where handoffs stop getting lost. Not another inbox, not another tracker. The thing we keep hearing from customers like Orchard Labs is that nobody knows who promised what.
              """,
              digest: """
              # Positioning: where handoffs stop getting lost
 
              ## Summary
-             Harbor's angle is accountability for promises made to customers, not another inbox or tracker.
-             """, in: harbor, daysAgo: 3)
+             Wrenfield's angle is accountability for promises made to customers, not another inbox or tracker.
+             """, in: wrenfield, daysAgo: 3)
         note("Questions for the next five interviews: what breaks first when someone is on holiday, where do promises to customers get written down, who notices when one slips.",
              digest: "# Interview questions\n\n## Summary\nWhat to ask the next five customers about handoffs and slipped promises.", in: research, daysAgo: 5)
         note("Books to pick up: the one Priya mentioned about pricing psychology. Renew the domain. Dentist on the 3rd.",
@@ -232,7 +232,7 @@ enum DemoData {
         }
 
         let toJonas = writing("Yep, still on for the 28th. I'll send you the final launch checklist by Friday, and I'll loop in support on the last two emails today. Can you share the beta list export before Monday's review?",
-                              app: "Microsoft Teams", bundle: "com.microsoft.teams2", source: "teams", to: "Jonas Lindqvist", in: harbor, hoursAgo: 1.2)
+                              app: "Microsoft Teams", bundle: "com.microsoft.teams2", source: "teams", to: "Jonas Lindqvist", in: wrenfield, hoursAgo: 1.2)
         commitment("Send Jonas the final launch checklist", to: "Jonas Lindqvist", due: next(weekday: 6), dueText: "Friday",
                    quote: "I'll send you the final launch checklist by Friday", from: toJonas)
         commitment("Loop in support on the last two onboarding emails", to: "Jonas Lindqvist", due: endOfToday, dueText: "today",
@@ -247,20 +247,20 @@ enum DemoData {
                    quote: "I'll set up a sandbox with your export loaded and send you the link tomorrow morning", from: toDelphine)
 
         let toPriya = writing("The enterprise card reads much better now. I rewrote the last line and pushed it to the branch, have a look when you can.",
-                              app: "Slack", bundle: "com.tinyspeck.slackmacgap", source: "slack", to: "Priya Raman", in: harbor, hoursAgo: 26)
+                              app: "Slack", bundle: "com.tinyspeck.slackmacgap", source: "slack", to: "Priya Raman", in: wrenfield, hoursAgo: 26)
         commitment("Rewrite the enterprise card copy", to: "Priya Raman", due: nil, dueText: nil,
                    quote: "I rewrote the last line and pushed it to the branch", from: toPriya, done: true)
-        _ = writing("Staging credentials are in the vault under Harbor. The temporary password: [redacted] stops working on Friday.",
-                    app: "Microsoft Teams", bundle: "com.microsoft.teams2", source: "teams", to: "Tomás Ferreira", in: harbor, hoursAgo: 28, redactions: 1)
+        _ = writing("Staging credentials are in the vault under Wrenfield. The temporary password: [redacted] stops working on Friday.",
+                    app: "Microsoft Teams", bundle: "com.microsoft.teams2", source: "teams", to: "Tomás Ferreira", in: wrenfield, hoursAgo: 28, redactions: 1)
         _ = writing("Thanks for the debrief notes. I agree with the panel, let's move to the final conversation next week.",
                     app: "Mail", bundle: "com.apple.mail", source: "mail", to: "Amara Osei", subject: "Re: Design candidate", in: hiring, hoursAgo: 50)
 
-        // The Harbor launch board: people and agents, a card in every column.
-        let claude = BoardActor(name: "Claude Code · harbor-web", kind: .agent), cursor = BoardActor(name: "Cursor · harbor-web", kind: .agent)
+        // The Wrenfield launch board: people and agents, a card in every column.
+        let claude = BoardActor(name: "Claude Code · wrenfield-web", kind: .agent), cursor = BoardActor(name: "Cursor · wrenfield-web", kind: .agent)
         /// `todo` is an action item in the launch review that the card was made from.
         func card(_ title: String, _ column: BoardColumn, details: String = "", holder: BoardActor? = nil, minutesLeft: Double = 0,
                   links: [String] = [], source: String? = nil, todo: String? = nil, events: [(TaskEvent.Kind, BoardActor, String, Double)]) {
-            let card = TaskCard(title: title, binderID: harbor.id, column: column)
+            let card = TaskCard(title: title, binderID: wrenfield.id, column: column)
             card.details = details
             card.links = links
             card.sourceTitle = source
@@ -287,16 +287,16 @@ enum DemoData {
              source: meetingTitle, todo: "merge the batching fix and rerun the 50k import test",
              events: [(.created, .you, "From Launch readiness review", 22)])
         card("Draft the changelog post", .inProgress, details: "One post for the 28th: batched imports, annual plans, the new onboarding emails.",
-             holder: claude, minutesLeft: 24, links: ["https://github.com/example/harbor-web/pull/214"],
-             events: [(.created, .you, "", 5), (.claimed, claude, "", 2), (.progress, claude, "Drafted the post from the launch checklist and yesterday's review notes.\n→ https://github.com/example/harbor-web/pull/214", 0.6)])
+             holder: claude, minutesLeft: 24, links: ["https://github.com/example/wrenfield-web/pull/214"],
+             events: [(.created, .you, "", 5), (.claimed, claude, "", 2), (.progress, claude, "Drafted the post from the launch checklist and yesterday's review notes.\n→ https://github.com/example/wrenfield-web/pull/214", 0.6)])
         card("Update the pricing comparison table", .blocked, details: "The comparison table on the pricing page still shows last year's plans.", holder: cursor, minutesLeft: 18,
              source: meetingTitle, todo: "finish the pricing comparison table",
              events: [(.created, .you, "", 26), (.claimed, cursor, "", 1.5), (.progress, cursor, "Rebuilt the table with the three current plans.", 0.9),
                       (.question, cursor, "Should annual plans show the 15% discount in the table, or only on the pricing page itself?", 0.3)])
         card("Write onboarding email 5", .review, details: "The fifth onboarding email: tips for importing a large workspace.",
-             holder: BoardActor(name: "Claude Code · harbor-emails", kind: .agent),
-             events: [(.created, .you, "", 30), (.claimed, BoardActor(name: "Claude Code · harbor-emails", kind: .agent), "", 6),
-                      (.completed, BoardActor(name: "Claude Code · harbor-emails", kind: .agent), "Drafted email 5 in the team's voice; it links to the new import guide. Worth a look: the troubleshooting paragraph.", 1)])
+             holder: BoardActor(name: "Claude Code · wrenfield-emails", kind: .agent),
+             events: [(.created, .you, "", 30), (.claimed, BoardActor(name: "Claude Code · wrenfield-emails", kind: .agent), "", 6),
+                      (.completed, BoardActor(name: "Claude Code · wrenfield-emails", kind: .agent), "Drafted email 5 in the team's voice; it links to the new import guide. Worth a look: the troubleshooting paragraph.", 1)])
         card("Migrate billing to the new provider", .done, holder: .you, events: [(.created, .you, "", 120), (.completed, .you, "Moved all 412 beta accounts.", 48)])
 
         // Two weeks of dictation for the activity chart and the stats.
@@ -305,7 +305,7 @@ enum DemoData {
         let perDay = [3, 5, 0, 4, 7, 6, 2, 0, 5, 8, 6, 9, 7, 4]
         let lines = ["Let's move the review to Thursday so support can join.", "Here's the short version of the pricing walkthrough for the rest of the team.",
                      "Can you check whether the import test ran on staging overnight?", "Thanks, that works for me. I'll confirm with finance and get back to you.",
-                     "Draft of the changelog post: Harbor now imports large workspaces in batches, so nothing times out."]
+                     "Draft of the changelog post: Wrenfield now imports large workspaces in batches, so nothing times out."]
         for (offset, count) in perDay.enumerated() {
             for index in 0..<count {
                 let text = Array(repeating: lines[(offset + index) % lines.count], count: 1 + (offset + index) % 3).joined(separator: " ")
@@ -324,14 +324,14 @@ enum DemoData {
         await knowledge.seedDemoGraph([
             meetingTitle: ExtractionResult(entities: [
                 ExtractedEntity(name: "Jonas Lindqvist", type: "person"), ExtractedEntity(name: "Priya Raman", type: "person"),
-                ExtractedEntity(name: "Tomás Ferreira", type: "person"), ExtractedEntity(name: "Harbor", type: "product"),
+                ExtractedEntity(name: "Tomás Ferreira", type: "person"), ExtractedEntity(name: "Wrenfield", type: "product"),
                 ExtractedEntity(name: "Onboarding emails", type: "topic"), ExtractedEntity(name: "Import tool", type: "topic"),
                 ExtractedEntity(name: "Pricing page", type: "project"), ExtractedEntity(name: "Beta list", type: "topic"),
             ], relations: [
                 ExtractedRelation(from: "Tomás Ferreira", to: "Import tool", label: "is fixing"),
                 ExtractedRelation(from: "Priya Raman", to: "Pricing page", label: "owns"),
                 ExtractedRelation(from: "Jonas Lindqvist", to: "Onboarding emails", label: "coordinates"),
-                ExtractedRelation(from: "Harbor", to: "Beta list", label: "has"),
+                ExtractedRelation(from: "Wrenfield", to: "Beta list", label: "has"),
             ]),
             "Pricing page walkthrough": ExtractionResult(entities: [
                 ExtractedEntity(name: "Priya Raman", type: "person"), ExtractedEntity(name: "Amara Osei", type: "person"),
@@ -345,13 +345,13 @@ enum DemoData {
                 ExtractedEntity(name: "Amara Osei", type: "person"), ExtractedEntity(name: "Jonas Lindqvist", type: "person"),
                 ExtractedEntity(name: "Hiring", type: "topic"),
             ]),
-            "Harbor launch checklist": ExtractionResult(entities: [
-                ExtractedEntity(name: "Tomás Ferreira", type: "person"), ExtractedEntity(name: "Harbor", type: "product"),
+            "Wrenfield launch checklist": ExtractionResult(entities: [
+                ExtractedEntity(name: "Tomás Ferreira", type: "person"), ExtractedEntity(name: "Wrenfield", type: "product"),
                 ExtractedEntity(name: "Onboarding emails", type: "topic"), ExtractedEntity(name: "Import tool", type: "topic"),
                 ExtractedEntity(name: "Pricing page", type: "project"),
             ]),
             "Positioning: where handoffs stop getting lost": ExtractionResult(entities: [
-                ExtractedEntity(name: "Harbor", type: "product"), ExtractedEntity(name: "Orchard Labs", type: "company"),
+                ExtractedEntity(name: "Wrenfield", type: "product"), ExtractedEntity(name: "Orchard Labs", type: "company"),
                 ExtractedEntity(name: "Handoffs", type: "topic"),
             ]),
             "To Jonas Lindqvist": ExtractionResult(entities: [

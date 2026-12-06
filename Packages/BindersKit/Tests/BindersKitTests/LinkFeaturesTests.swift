@@ -43,7 +43,7 @@ final class LinkFeaturesTests: XCTestCase {
 
     /// iPhone 2.0 decoded the list whole, so one kind it didn't know lost them all. Now only that one is skipped.
     func testASuggestionOfAKindThisBuildDoesntKnowIsSkippedAlone() throws {
-        let known = ConversationSuggestion(conversation: UUID(), kind: .card, text: "Book the venue", binder: "Harbor launch")
+        let known = ConversationSuggestion(conversation: UUID(), kind: .card, text: "Book the venue", binder: "Wrenfield launch")
         var unknown = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(known)) as? [String: Any])
         unknown["kind"] = "something-new"
         unknown["id"] = "something-new-1"

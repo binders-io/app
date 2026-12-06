@@ -48,7 +48,7 @@ grep -q "ASKED: [0-9A-F-]\{36\}" "$WORK/mac.log"; check $? "an agent asks on the
 waitFor answered; check $? "the question rings on the iPhone, opens its card and is answered there"
 say "card Fix the import"
 card=$(grep CARD: "$WORK/mac.log" | tail -1)
-[[ $card == *"column=in_progress assignee=Claude Code · harbor-web lease=30 last=answer:You:Use the second one"* ]]
+[[ $card == *"column=in_progress assignee=Claude Code · wrenfield-web lease=30 last=answer:You:Use the second one"* ]]
 check $? "the Mac has the answer, and the agent a fresh 30 minutes: $card"
 waitFor away; check $? "Binders goes to the background"
 say "ask Draft the changelog|Should the post mention annual plans?"
@@ -56,7 +56,7 @@ waitFor replied; check $? "the second question rings with Binders in the backgro
 sleep 4
 say "card Draft the changelog"
 card=$(grep CARD: "$WORK/mac.log" | tail -1)
-[[ $card == *"column=in_progress assignee=Claude Code · harbor-web lease=30 last=answer:You:Yes, in one line"* ]]
+[[ $card == *"column=in_progress assignee=Claude Code · wrenfield-web lease=30 last=answer:You:Yes, in one line"* ]]
 check $? "the notification's answer reaches the Mac: $card"
 
 wait $test; check $? "the iPhone's test passes"

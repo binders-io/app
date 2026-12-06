@@ -224,7 +224,7 @@ enum CardAnswering: Equatable {
 }
 
 extension String {
-    /// An agent's name as the card's buttons say it: before " · " ("Claude Code", not "Claude Code · harbor-web").
+    /// An agent's name as the card's buttons say it: before " · " ("Claude Code", not "Claude Code · wrenfield-web").
     var shortAgentName: String { components(separatedBy: " · ").first ?? self }
 }
 

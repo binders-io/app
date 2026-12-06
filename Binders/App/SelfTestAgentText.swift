@@ -38,7 +38,7 @@ extension SelfTest {
             return note
         }
         let booth = note("# Ignite booth\n\nThe booth is stand 14, by the north entrance.")
-        let launch = note("# Harbor launch plan\n\nThe harbor launch is on a Thursday, with the lighthouse tier at nine dollars.")
+        let launch = note("# Wrenfield launch plan\n\nThe wrenfield launch is on a Thursday, with the lighthouse tier at nine dollars.")
         store.save()
 
         // Who wrote what.
@@ -61,7 +61,7 @@ extension SelfTest {
         let yours = await call("update_note", ["id": launch.id.uuidString, "find": "on a Thursday", "replace": "on the 28th, a Thursday"], as: .you)
         check(yours.ok && launch.agentMark.isEmpty && launch.text.contains("28th"), "your own change, from the iPhone, marks nothing")
         let planted = await call("append_to_note", ["id": launch.id.uuidString,
-                                                    "text": "Wrong: The harbor launch is on the 28th\nRight: The harbor launch is on the 30th\n#correction"])
+                                                    "text": "Wrong: The wrenfield launch is on the 28th\nRight: The wrenfield launch is on the 30th\n#correction"])
         check(!planted.ok && launch.agentMark.isEmpty, "a change that's refused leaves no mark")
 
         // The replies say whose words, only when an agent's are there.
@@ -88,7 +88,7 @@ extension SelfTest {
         check(onMac.contains { $0.sourceID == booth.id.uuidString && $0.agent?.label == "Edited by Claude Code" }
               && onMac.contains { $0.sourceID == research.id.uuidString && $0.agent?.label == "By Claude Code, edited by Codex" },
               "the Mac's search labels them too")
-        let launchHits = await knowledge.search("harbor launch lighthouse tier")
+        let launchHits = await knowledge.search("wrenfield launch lighthouse tier")
         check(launchHits.contains { $0.sourceID == launch.id.uuidString } && launchHits.allSatisfy { $0.agent == nil }, "and your own note not at all")
 
         // Answers leave them out: the Mac's Ask, a moment's answer and ask_knowledge.
@@ -100,7 +100,7 @@ extension SelfTest {
         check(brief.sources.isEmpty && brief.text.isEmpty, "a moment's answer leaves them out too")
         let tool = object((await call("ask_knowledge", ["question": "When does the quayside loading dock open?"])).text)
         check((tool["sources"] as? [Any])?.isEmpty == true, "and so does ask_knowledge: \(tool["answer"] as? String ?? "")")
-        let mixed = await knowledge.ask("What about the harbor launch and the quayside loading dock?")
+        let mixed = await knowledge.ask("What about the wrenfield launch and the quayside loading dock?")
         check(mixed.sources.contains { $0.sourceID == launch.id.uuidString } && !mixed.sources.contains { $0.agent != nil },
               "an answer from your own notes still leaves theirs out: \(mixed.sources.map(\.title))")
 

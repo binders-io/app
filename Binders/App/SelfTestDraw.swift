@@ -23,53 +23,53 @@ extension SelfTest {
         }
         let controller = DictationController()
         guard await DemoData.seed(knowledge: controller.knowledge),
-              let harbor = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
-        if let colour { harbor.colorIndex = colour }
+              let wrenfield = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
+        if let colour { wrenfield.colorIndex = colour }
         if page == "cards" || page.hasPrefix("card:") {
             let asked = CardLayout.size(from: size).map { NSSize(width: $0.width, height: $0.height) }
-            return await drawCards(page: page, to: url, size: asked, controller: controller, harbor: harbor)
+            return await drawCards(page: page, to: url, size: asked, controller: controller, wrenfield: wrenfield)
         }
         let navigation = HubNavigation()
         var decisionDrawn = false
         switch page {
         case "today": navigation.selection = .today
         case "binder":
-            navigation.binderID = harbor.id
+            navigation.binderID = wrenfield.id
             navigation.selection = .binder
         case "board":
-            navigation.binderID = harbor.id
+            navigation.binderID = wrenfield.id
             navigation.pendingBinderTab = .board
             navigation.selection = .binder
         case "note":
             let notes = (try? Store.shared.context.fetch(FetchDescriptor<NoteItem>())) ?? []
-            navigation.binderID = harbor.id
+            navigation.binderID = wrenfield.id
             navigation.pendingBinderTab = .notes
             // The same note every time, so pictures compare: the first by title with a digest.
-            navigation.pendingNoteID = notes.filter { $0.binderID == harbor.id && !$0.digest.isEmpty }.min { $0.title < $1.title }?.id
+            navigation.pendingNoteID = notes.filter { $0.binderID == wrenfield.id && !$0.digest.isEmpty }.min { $0.title < $1.title }?.id
             navigation.selection = .binder
         case "knowledge":
             // The first person or topic in the binder, open: its page, its mentions, and the small controls beside them.
-            let entities = await controller.knowledge.store.entities(limit: 50, binder: harbor.id.uuidString)
-            navigation.binderID = harbor.id
+            let entities = await controller.knowledge.store.entities(limit: 50, binder: wrenfield.id.uuidString)
+            navigation.binderID = wrenfield.id
             navigation.pendingBinderTab = .knowledge
             navigation.pendingEntityID = entities.min { $0.name < $1.name }?.id
             navigation.selection = .binder
         case "meetings":
-            navigation.binderID = harbor.id
+            navigation.binderID = wrenfield.id
             navigation.pendingBinderTab = .meetings
             navigation.selection = .binder
         case "work": navigation.selection = .work
         case "agents":
-            let repository = AppPaths.support.appendingPathComponent("harbor-web", isDirectory: true)
+            let repository = AppPaths.support.appendingPathComponent("wrenfield-web", isDirectory: true)
             try? FileManager.default.createDirectory(at: repository.appendingPathComponent(".git"), withIntermediateDirectories: true)
-            AgentRegistry.shared.upsert(AgentProfile(name: "Claude Code · harbor-web", wake: .claudeCode(ClaudeCodeWake(repository: repository.path))))
+            AgentRegistry.shared.upsert(AgentProfile(name: "Claude Code · wrenfield-web", wake: .claudeCode(ClaudeCodeWake(repository: repository.path))))
             AgentRegistry.shared.upsert(AgentProfile(name: "Pennant", wake: .board))
             navigation.selection = .agents
         case "settings:agents":
             // Two example agents to show: Claude Code in a repository, and one that checks the board itself.
-            let repository = AppPaths.support.appendingPathComponent("harbor-web", isDirectory: true)
+            let repository = AppPaths.support.appendingPathComponent("wrenfield-web", isDirectory: true)
             try? FileManager.default.createDirectory(at: repository.appendingPathComponent(".git"), withIntermediateDirectories: true)
-            AgentRegistry.shared.upsert(AgentProfile(name: "Claude Code · harbor-web", wake: .claudeCode(ClaudeCodeWake(repository: repository.path)),
+            AgentRegistry.shared.upsert(AgentProfile(name: "Claude Code · wrenfield-web", wake: .claudeCode(ClaudeCodeWake(repository: repository.path)),
                                                      preset: "claude-code"))
             AgentRegistry.shared.upsert(AgentProfile(name: "Pennant", wake: .board))
             navigation.pendingSettingsPage = .agents
@@ -95,12 +95,12 @@ extension SelfTest {
         }
         if page == "slash" {
             // The menu on its own, as it opens over a note on the binder's pages: its first row selected.
-            view = AnyView(SlashMenu.drawn(colour: harbor.colorIndex).padding(24).pageGround().binderTint(harbor.colorIndex))
+            view = AnyView(SlashMenu.drawn(colour: wrenfield.colorIndex).padding(24).pageGround().binderTint(wrenfield.colorIndex))
             size = NSSize(width: 330, height: 370)
         }
         if page == "card" {
             // A blocked card, opened: its controls and its timeline, as the sheet shows them.
-            guard let card = controller.board.cards(in: harbor.id).first(where: { $0.column == .blocked }) else { return 1 }
+            guard let card = controller.board.cards(in: wrenfield.id).first(where: { $0.column == .blocked }) else { return 1 }
             view = AnyView(CardDetailView(card: card).environment(controller).environment(navigation).modelContainer(Store.shared.container)
                 .defaultAppStorage(throwawayDefaults))
             size = NSSize(width: CardLayout.defaultWidth, height: CardLayout.defaultHeight)
@@ -110,7 +110,7 @@ extension SelfTest {
             // answered, on Ask.
             let meetings = (try? Store.shared.context.fetch(FetchDescriptor<MeetingRecord>())) ?? []
             guard let review = meetings.first(where: { $0.title == DemoData.meetingTitle }) else { return 1 }
-            if page == "meeting-sent" { MeetingNotes.send(review, to: harbor, transcript: false) }
+            if page == "meeting-sent" { MeetingNotes.send(review, to: wrenfield, transcript: false) }
             if page == "ask" {
                 review.chat = [.init(role: "user", text: "What did we decide about the launch date?"),
                                .init(role: "assistant", text: "It stays the **28th**. A slip is decided on Monday, not before.")]
@@ -119,7 +119,7 @@ extension SelfTest {
                 .padding(24)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .pageGround()
-                .binderTint(harbor.colorIndex)
+                .binderTint(wrenfield.colorIndex)
                 .environment(controller).environment(controller.meetings).environment(controller.knowledge).environment(controller.team)
                 .environment(navigation).environment(AppSettings.shared).modelContainer(Store.shared.container)
                 .defaultAppStorage(throwawayDefaults))

@@ -160,7 +160,7 @@ extension SelfTest {
 
         // A digest: a long reply, where generation speed shows.
         let note = String(repeating: """
-        Met with the Harbor launch group. Pricing is settled: annual plans at 15% off, monthly unchanged, and the free tier stays as it is. \
+        Met with the Wrenfield launch group. Pricing is settled: annual plans at 15% off, monthly unchanged, and the free tier stays as it is. \
         Maya owns the pricing page and will have a draft by Wednesday. Samir is writing the support macros and wants the FAQ before Friday. \
         Noah raised the import performance: 50,000 rows take four minutes, mostly in indexing. We agreed to profile it before promising a fix. \
         The launch date stays the 28th; a slip is decided on Monday, not before. Acme asked for weekly reports and an Excel export.

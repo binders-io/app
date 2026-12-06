@@ -120,9 +120,9 @@ final class AgentTests: XCTestCase {
     }
 
     func testAnAgentTakesCardsFromItsBinders() {
-        let harbor = UUID(), personal = UUID()
-        let pennant = AgentProfile(name: "Pennant", wake: .board, binders: [harbor])
-        XCTAssertTrue(pennant.takesCards(from: harbor))
+        let wrenfield = UUID(), personal = UUID()
+        let pennant = AgentProfile(name: "Pennant", wake: .board, binders: [wrenfield])
+        XCTAssertTrue(pennant.takesCards(from: wrenfield))
         XCTAssertFalse(pennant.takesCards(from: personal))
         XCTAssertFalse(pennant.takesCards(from: nil))
         XCTAssertTrue(AgentProfile(name: "Echo", wake: .board).takesCards(from: personal), "every binder")
@@ -290,10 +290,10 @@ final class AgentTests: XCTestCase {
     func testACommandGetsTheCardsFieldsAndTheJSONGetsEverything() throws {
         let due = Date(timeIntervalSince1970: 1_800_000_000)
         let payload = AgentWakePayload(event: AgentWake.Reason.ready.rawValue, agent: "Echo", card: card, title: "Add a line to README",
-                                       details: "Say what the app does.", binder: "Harbor launch", column: .ready, due: due,
+                                       details: "Say what the app does.", binder: "Wrenfield launch", column: .ready, due: due,
                                        links: ["https://github.com/acme/app/pull/12"], answer: "Use the short version.")
         XCTAssertEqual(payload.link, "binders://card/3F2504E0-4F89-11D3-9A0C-0305E82C3301")
-        XCTAssertEqual(payload.fields, ["event": "ready", "card": card.uuidString, "title": "Add a line to README", "binder": "Harbor launch",
+        XCTAssertEqual(payload.fields, ["event": "ready", "card": card.uuidString, "title": "Add a line to README", "binder": "Wrenfield launch",
                                         "agent": "Echo", "link": payload.link], "never the description")
         let json = try object(payload.json)
         XCTAssertEqual(Set(json.keys), Set(payload.fields.keys).union(["details", "column", "due", "links", "answer", "context", "may_act"]))
@@ -303,7 +303,7 @@ final class AgentTests: XCTestCase {
         XCTAssertEqual(json["card"] as? String, card.uuidString)
         XCTAssertEqual(json["title"] as? String, "Add a line to README")
         XCTAssertEqual(json["details"] as? String, "Say what the app does.")
-        XCTAssertEqual(json["binder"] as? String, "Harbor launch")
+        XCTAssertEqual(json["binder"] as? String, "Wrenfield launch")
         XCTAssertEqual(json["column"] as? String, "ready")
         XCTAssertEqual((json["due"] as? String).flatMap(AutomationPayload.date(fromISO:)), due)
         XCTAssertEqual(json["links"] as? [String], ["https://github.com/acme/app/pull/12"])

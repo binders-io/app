@@ -19,10 +19,10 @@ extension SelfTest {
         let store = Store.shared
         let binder = store.defaultBinder()
 
-        let meeting = MeetingRecord(title: "Harbor pricing review", appName: "Zoom", templateID: "general")
+        let meeting = MeetingRecord(title: "Wrenfield pricing review", appName: "Zoom", templateID: "general")
         meeting.status = "ready"
         meeting.binderID = binder.id
-        meeting.summary = "## Summary\nThe team agreed on the Harbor price list.\n\n- [ ] Send the price list"
+        meeting.summary = "## Summary\nThe team agreed on the Wrenfield price list.\n\n- [ ] Send the price list"
         store.insert(meeting)
         store.replaceSegments(for: meeting.id, with: [
             TranscriptSegment(channel: .microphone, start: 12, end: 18, text: "The lighthouse tier stays at nine dollars.", speaker: "You"),
@@ -60,7 +60,7 @@ extension SelfTest {
         let refused = await call("list_meetings", ["kind": "capture"], reads: nothing)
         check(!refused.ok && refused.text.contains("Settings → MCP"), "captures can't be listed: \(refused.text)")
         let all = await call("list_meetings", ["kind": "all"], reads: nothing)
-        check(all.text.contains("Harbor pricing review") && !all.text.contains("Hallway chat"), "all meetings leaves the capture out")
+        check(all.text.contains("Wrenfield pricing review") && !all.text.contains("Hallway chat"), "all meetings leaves the capture out")
         check(!(await call("get_meeting", ["id": capture.id.uuidString], reads: nothing)).ok, "a capture can't be opened")
         let withTranscript = await call("get_meeting", ["id": meeting.id.uuidString, "include_transcript": true], reads: nothing)
         check(withTranscript.ok && !withTranscript.text.contains("lighthouse tier") && withTranscript.text.contains("transcript_note"),

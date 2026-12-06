@@ -33,7 +33,7 @@ final class AskStreamingTests: XCTestCase {
 
     func testAnUpdateSurvivesTheTripAsJSON() throws {
         let sources: [[String: Any]] = [["kind": "note", "source_id": "1", "title": "Launch date", "date": "2026-10-16T09:00:00Z",
-                                         "binder": "Harbor launch", "text": "We moved the launch to Thursday."]]
+                                         "binder": "Wrenfield launch", "text": "We moved the launch to Thursday."]]
         let params = LinkAskProgress.params(token: "t1", seq: 2, stage: .sources, sources: sources)
         let decoded = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONSerialization.data(withJSONObject: params)) as? [String: Any])
         let update = try XCTUnwrap(LinkAskProgress.Update(params: decoded))

@@ -97,11 +97,11 @@ iPhone listens too, a conversation near both is written down twice.
 
 Once a conversation is written up, Binders offers two things:
 
-- **A card** for each thing you said you'd do that isn't on a board yet: "Put this on the Harbor launch board?" with **Add to
+- **A card** for each thing you said you'd do that isn't on a board yet: "Put this on the Wrenfield launch board?" with **Add to
   Board** and **Not Now**. Yes puts it in Ready on that binder's board, linked to the to-do, so it's ticked off when the
   card is done. When Binders doesn't know which voice is yours (no voice print), it offers anyone's promises.
 - **An answer** to a question you asked that the conversation didn't answer, when your notes, meetings or earlier
-  conversations hold one: "You asked: when is the Harbor launch date?" with the answer and where it came from. It only
+  conversations hold one: "You asked: when is the Wrenfield launch date?" with the answer and where it came from. It only
   answers from what your binders say; when they don't say, there's no notification.
 
 A capture in which only you spoke, from an iPhone in Add at Once or Auto mode, has no promise cards: it's read for

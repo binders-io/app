@@ -118,16 +118,16 @@ extension SelfTest {
         settings.llmProvider = provider
 
         // The sheets, at their own sizes.
-        let repository = AppPaths.support.appendingPathComponent("harbor-web", isDirectory: true)
+        let repository = AppPaths.support.appendingPathComponent("wrenfield-web", isDirectory: true)
         try? FileManager.default.createDirectory(at: repository.appendingPathComponent(".git"), withIntermediateDirectories: true)
-        let claude = AgentProfile(name: "Claude Code · harbor-web",
+        let claude = AgentProfile(name: "Claude Code · wrenfield-web",
                                   wake: .claudeCode(ClaudeCodeWake(repository: repository.path, model: "sonnet", maxBudgetUSD: 5,
                                                                    allowedDomains: ["github.com", "registry.npmjs.org", "pypi.org", "files.pythonhosted.org"])),
-                                  vendor: "Anthropic", purpose: "Code changes in the harbor website: fixes, small features and their tests, reviewed before they merge")
-        let command = AgentProfile(name: "Errands", wake: .command(command: "~/bin/wake-agent --board harbor --notify", folder: nil),
+                                  vendor: "Anthropic", purpose: "Code changes in the wrenfield website: fixes, small features and their tests, reviewed before they merge")
+        let command = AgentProfile(name: "Errands", wake: .command(command: "~/bin/wake-agent --board wrenfield --notify", folder: nil),
                                    report: .ssh(host: "sam@studio-mac.local"), purpose: "Personal errands: appointments, email, bookings")
         let hook = AgentProfile(name: "Pennant", wake: .webhook(url: "https://agents.example.test/pennant/wake"), report: .status(url: "https://agents.example.test/pennant/status"))
-        let codex = AgentProfile(name: "Codex · harbor-web", wake: .cliAgent(CLIAgentWake(tool: .codex, repository: repository.path)))
+        let codex = AgentProfile(name: "Codex · wrenfield-web", wake: .cliAgent(CLIAgentWake(tool: .codex, repository: repository.path)))
         let script = AutomationRule(name: "Log to-dos", trigger: .phrase(text: "log this"), action: .script(command: "echo \"$BINDERS_TEXT\" >> ~/log.txt"))
         let webhook = AutomationRule(name: "Post to-dos", trigger: .event(name: .todoAdded),
                                      action: .webhook(url: "https://example.test/hook", body: "{\"title\": \"{title}\", \"binder\": \"{binder}\"}"))

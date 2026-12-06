@@ -16,16 +16,16 @@ struct CardDrawings {
                          "blocked-reason", "details-hidden", "details-over", "composer6", "tabs"]
 
     let controller: DictationController
-    let harbor: BinderRecord
+    let wrenfield: BinderRecord
     private(set) var cards: [String: UUID] = [:]
     let grok = BoardActor(name: "Grok Bot", kind: .agent)
-    let claude = BoardActor(name: "Claude Code · harbor-web", kind: .agent)
-    let emails = BoardActor(name: "Claude Code · harbor-emails", kind: .agent)
-    let cursor = BoardActor(name: "Cursor · harbor-web", kind: .agent)
+    let claude = BoardActor(name: "Claude Code · wrenfield-web", kind: .agent)
+    let emails = BoardActor(name: "Claude Code · wrenfield-emails", kind: .agent)
+    let cursor = BoardActor(name: "Cursor · wrenfield-web", kind: .agent)
 
-    init(controller: DictationController, harbor: BinderRecord) {
+    init(controller: DictationController, wrenfield: BinderRecord) {
         self.controller = controller
-        self.harbor = harbor
+        self.wrenfield = wrenfield
     }
 
     func card(_ state: String) -> TaskCard? { cards[state].flatMap(controller.board.card) }
@@ -42,10 +42,10 @@ struct CardDrawings {
             return folder.path
         }
         registry.upsert(AgentProfile(name: grok.name, wake: .webhook(url: "https://hooks.example.com/binders"), preset: "grok-bot"))
-        registry.upsert(AgentProfile(name: claude.name, wake: .claudeCode(ClaudeCodeWake(repository: repository("harbor-web"))), preset: "claude-code"))
-        registry.upsert(AgentProfile(name: emails.name, wake: .claudeCode(ClaudeCodeWake(repository: repository("harbor-emails"))), preset: "claude-code"))
+        registry.upsert(AgentProfile(name: claude.name, wake: .claudeCode(ClaudeCodeWake(repository: repository("wrenfield-web"))), preset: "claude-code"))
+        registry.upsert(AgentProfile(name: emails.name, wake: .claudeCode(ClaudeCodeWake(repository: repository("wrenfield-emails"))), preset: "claude-code"))
 
-        let seeded = controller.board.cards(in: harbor.id)
+        let seeded = controller.board.cards(in: wrenfield.id)
         func seededCard(_ title: String) -> TaskCard? { seeded.first { $0.title == title } }
         cards["backlog"] = seededCard("Rewrite the status page wording")?.id
         cards["blocked"] = seededCard("Update the pricing comparison table")?.id
@@ -57,7 +57,7 @@ struct CardDrawings {
             event(review, .assigned, .you, "Meant for \(emails.name).", minutesAgo: 6 * 60 + 5)
             cards["review"] = review.id
         }
-        cards["meant"] = meant(binder: harbor.id).id
+        cards["meant"] = meant(binder: wrenfield.id).id
         cards["no-binder"] = meant(binder: UUID()).id
         cards["ready"] = ready().id
         cards["progress"] = progress().id
@@ -79,10 +79,10 @@ struct CardDrawings {
         Store.shared.save()
     }
 
-    /// A card on the Harbor board (or `binder`), set up directly, as DemoData sets up its own.
+    /// A card on the Wrenfield board (or `binder`), set up directly, as DemoData sets up its own.
     private func newCard(_ title: String, _ column: BoardColumn, binder: UUID? = nil, details: String = "", meant: String? = nil, holder: BoardActor? = nil,
                          minutesLeft: Double = 24, due: Date? = nil, links: [String] = [], fromReview: Bool = false) -> TaskCard {
-        let card = TaskCard(title: title, binderID: binder ?? harbor.id, column: column)
+        let card = TaskCard(title: title, binderID: binder ?? wrenfield.id, column: column)
         card.details = details
         card.links = links
         card.meantFor = meant
@@ -126,7 +126,7 @@ struct CardDrawings {
 
     /// Handed to Grok Bot, which hasn't taken it, and a comment of yours after the hand-off.
     private func ready() -> TaskCard {
-        guard let card = controller.board.cards(in: harbor.id).first(where: { $0.title == "Fix the import timeout above 20,000 rows" }) else {
+        guard let card = controller.board.cards(in: wrenfield.id).first(where: { $0.title == "Fix the import timeout above 20,000 rows" }) else {
             return newCard("Fix the import timeout above 20,000 rows", .ready)
         }
         card.meantFor = grok.name
@@ -140,12 +140,12 @@ struct CardDrawings {
 
     /// A Claude Code run Binders started, saying what it's doing.
     private func progress() -> TaskCard {
-        guard let card = controller.board.cards(in: harbor.id).first(where: { $0.title == "Draft the changelog post" }) else {
+        guard let card = controller.board.cards(in: wrenfield.id).first(where: { $0.title == "Draft the changelog post" }) else {
             return newCard("Draft the changelog post", .inProgress)
         }
         card.meantFor = claude.name
         card.links.append("file://\(AgentDispatcher.logs.path)/\(card.id.uuidString.prefix(8).lowercased())-20261019T110600.jsonl")
-        event(card, .woke, claude, "Started Claude Code in ~/code/harbor-web/.claude/worktrees/binders-\(card.id.uuidString.prefix(8).lowercased()) (auto, made ready for it). To look in: claude --resume 6ba7b810-9dad-11d1-80b4-00c04fd430c8 there.",
+        event(card, .woke, claude, "Started Claude Code in ~/code/wrenfield-web/.claude/worktrees/binders-\(card.id.uuidString.prefix(8).lowercased()) (auto, made ready for it). To look in: claude --resume 6ba7b810-9dad-11d1-80b4-00c04fd430c8 there.",
               minutesAgo: 2 * 60 + 1)
         return card
     }
@@ -153,7 +153,7 @@ struct CardDrawings {
     /// The founder's case: Grok Bot, a web hook agent, holds the card; your comment woke it, and it answered with progress.
     private func progressHook(_ title: String) -> TaskCard {
         let card = newCard(title, .inProgress, details: "The comparison table on the pricing page still shows last year's plans.", meant: grok.name,
-                           holder: grok, links: ["https://github.com/example/harbor-web/pull/221"], fromReview: true)
+                           holder: grok, links: ["https://github.com/example/wrenfield-web/pull/221"], fromReview: true)
         event(card, .created, .you, "From \(DemoData.meetingTitle)", to: .ready, minutesAgo: 75)
         receipt(card, "made ready for it", minutesAgo: 74)
         event(card, .claimed, grok, from: .ready, to: .inProgress, minutesAgo: 73)
@@ -195,7 +195,7 @@ struct CardDrawings {
     private func blockedRunning() -> TaskCard {
         let card = newCard("Update the onboarding checklist", .blocked, details: "The checklist new workspaces see first, with the import steps first.",
                            meant: claude.name, holder: claude)
-        event(card, .woke, claude, "Started Claude Code in ~/code/harbor-web/.claude/worktrees/binders-\(card.id.uuidString.prefix(8).lowercased()) (auto, made ready for it). To look in: claude --resume 7ba7b810-9dad-11d1-80b4-00c04fd430c8 there.",
+        event(card, .woke, claude, "Started Claude Code in ~/code/wrenfield-web/.claude/worktrees/binders-\(card.id.uuidString.prefix(8).lowercased()) (auto, made ready for it). To look in: claude --resume 7ba7b810-9dad-11d1-80b4-00c04fd430c8 there.",
               minutesAgo: 30)
         event(card, .claimed, claude, from: .ready, to: .inProgress, minutesAgo: 29.9)
         event(card, .progress, claude, "Moved the import steps to the top of the checklist.", minutesAgo: 12)
@@ -214,7 +214,7 @@ struct CardDrawings {
         let short = "Hi, annual plans now come with 15% off, shown in the table on the pricing page. Imports over 20,000 rows no longer time out."
         let lines = [short, "", "What changes for you:", "- Annual plans are 15% off from the 28th.", "- The comparison table shows the yearly total under each plan.",
                      "- Large imports run in batches, so nothing times out.", "", "If you're on a monthly plan, nothing changes until you switch.",
-                     "Questions? Reply to this email and the team will answer.", "", "Thanks for trying Harbor early,", "The Harbor team"]
+                     "Questions? Reply to this email and the team will answer.", "", "Thanks for trying Wrenfield early,", "The Wrenfield team"]
         let asked = AgentApproval(action: "send an email", recipients: ["beta-list@example.com"], text: long ? lines.joined(separator: "\n") : short)
         event(card, .approval, grok, asked.timelineText, from: .inProgress, to: .blocked, minutesAgo: 5)
         return card
@@ -256,7 +256,7 @@ struct CardDrawings {
     /// A long conversation: 34 entries over two days, every kind the card shows.
     private func long() -> TaskCard {
         let card = newCard("Update the pricing comparison table", .inProgress, details: "The comparison table on the pricing page still shows last year's plans.",
-                           meant: grok.name, holder: grok, links: ["https://github.com/example/harbor-web/pull/221", "https://example.com/pricing"],
+                           meant: grok.name, holder: grok, links: ["https://github.com/example/wrenfield-web/pull/221", "https://example.com/pricing"],
                            fromReview: true)
         let day = 24.0 * 60
         event(card, .created, .you, "From \(DemoData.meetingTitle)", to: .ready, minutesAgo: day + 300)
@@ -336,9 +336,9 @@ extension SelfTest {
     /// that folder (`card-<state>-dark.png`, `card-<state>-smallest-light.png`…), with a PASS or FAIL line for what each
     /// state's composer and header say. In a throwaway folder only.
     @MainActor
-    static func drawCards(page: String, to url: URL, size: NSSize?, controller: DictationController, harbor: BinderRecord) async -> Int32 {
+    static func drawCards(page: String, to url: URL, size: NSSize?, controller: DictationController, wrenfield: BinderRecord) async -> Int32 {
         var failures = 0
-        var drawings = CardDrawings(controller: controller, harbor: harbor)
+        var drawings = CardDrawings(controller: controller, wrenfield: wrenfield)
         drawings.prepare()
         let folder = url.deletingLastPathComponent()
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

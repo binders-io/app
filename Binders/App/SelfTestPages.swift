@@ -26,7 +26,7 @@ extension SelfTest {
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let controller = DictationController()
         guard await DemoData.seed(knowledge: controller.knowledge),
-              let harbor = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
+              let wrenfield = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
         let store = Store.shared
         let context = store.context
         let calendar = Calendar.current
@@ -161,17 +161,17 @@ extension SelfTest {
                   "typing in one of its latest notes collects its to-dos again, without reading: \(home.collects - collects) for 5 changes")
         }
         context.autosaveEnabled = true
-        let harborNotes = home.activity?[harbor.id]?.notes ?? 0
+        let wrenfieldNotes = home.activity?[wrenfield.id]?.notes ?? 0
         let fresh = NoteItem(text: "# Call the venue\n\n- [ ] Ask about the projector")
-        fresh.binderID = harbor.id
+        fresh.binderID = wrenfield.id
         store.insert(fresh)
-        await waitUntil { home.tasks.contains { $0.text == "Ask about the projector" } && home.activity?[harbor.id]?.notes == harborNotes + 1 }
+        await waitUntil { home.tasks.contains { $0.text == "Ask about the projector" } && home.activity?[wrenfield.id]?.notes == wrenfieldNotes + 1 }
         check(home.tasks.contains { $0.text == "Ask about the projector" }, "a new note's to-do reaches Home after its save")
-        check(home.activity?[harbor.id]?.notes == harborNotes + 1, "and its binder counts one more note")
-        if let oldest = everyNote.last(where: { $0.binderID == harbor.id }) {
+        check(home.activity?[wrenfield.id]?.notes == wrenfieldNotes + 1, "and its binder counts one more note")
+        if let oldest = everyNote.last(where: { $0.binderID == wrenfield.id }) {
             store.delete(oldest)
-            await waitUntil { home.activity?[harbor.id]?.notes == harborNotes }
-            check(home.activity?[harbor.id]?.notes == harborNotes, "a note deleted, long after the latest 80, is counted out")
+            await waitUntil { home.activity?[wrenfield.id]?.notes == wrenfieldNotes }
+            check(home.activity?[wrenfield.id]?.notes == wrenfieldNotes, "a note deleted, long after the latest 80, is counted out")
         }
 
         // The cards made from Home's to-dos, read by their to-dos rather than every card made from one.
@@ -258,7 +258,7 @@ extension SelfTest {
         await waitUntil { feed.builds > builds }
         check(feed.digest == WorkStreams.digest(WorkStreams.cards()), "the digest built off the main thread is the one read on it: \(feed.digest?.headline ?? "none")")
         check(feed.builtOffMain, "and it was built off the main thread")
-        if let card = controller.board.cards(in: harbor.id).first(where: { $0.column == .ready }) {
+        if let card = controller.board.cards(in: wrenfield.id).first(where: { $0.column == .ready }) {
             builds = feed.builds
             try? controller.board.claim(card, by: .you)
             await waitUntil { feed.builds > builds }
@@ -290,7 +290,7 @@ extension SelfTest {
         // MARK: The pages at the default window, and the board's columns
         func page(_ configure: (HubNavigation) -> Void) -> some View {
             let navigation = HubNavigation()
-            navigation.binderID = harbor.id
+            navigation.binderID = wrenfield.id
             configure(navigation)
             return HubView().environment(navigation).environment(controller).environment(controller.meetings)
                 .environment(controller.knowledge).environment(controller.team).environment(controller.capture)

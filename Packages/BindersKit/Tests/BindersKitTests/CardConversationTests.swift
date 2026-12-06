@@ -249,7 +249,7 @@ final class CardConversationTests: XCTestCase {
         XCTAssertEqual(AgentApproval(action: "To post to the channel.", recipients: ["#launch", "#general", "#beta"], text: "Hi").summary,
                        "Post to the channel to #launch and 2 more")
         XCTAssertEqual(AgentApproval(action: "send an SMS", recipients: ["Sam", "the dentist"], text: "Hi").summary, "Send an SMS to Sam and the dentist")
-        XCTAssertEqual(AgentApproval(action: "delete the old branch", text: "harbor-web: old-pricing").summary, "Delete the old branch")
+        XCTAssertEqual(AgentApproval(action: "delete the old branch", text: "wrenfield-web: old-pricing").summary, "Delete the old branch")
     }
 
     // MARK: What became of your words

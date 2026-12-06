@@ -34,7 +34,7 @@ extension SelfTest {
         let controller = DictationController()
         CardWindows.shared.controller = controller
         guard await DemoData.seed(knowledge: controller.knowledge),
-              let harbor = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
+              let wrenfield = Store.shared.binders().first(where: { $0.name == DemoData.binderName }) else { return 1 }
         let context = Store.shared.context
         AppDefaults.store.set(true, forKey: "notesShowDigest")
         AppDefaults.store.set(300.0, forKey: "notesDigestWidth")
@@ -48,12 +48,12 @@ extension SelfTest {
         }
         let long = lines.joined(separator: "\n")
         let note = NoteItem(text: long)
-        note.binderID = harbor.id
+        note.binderID = wrenfield.id
         context.insert(note)
         // A Distill note with cards placed from it, so its Work bar shows its progress.
         let distilled = NoteItem(text: "# Spring launch plan\n\n## Pricing\n\nSettle the tiers.\n\n## Support\n\nWrite the macros.\n\n## Press\n\nBrief the reporters.\n\n"
                                  + long.components(separatedBy: "\n").dropFirst().joined(separator: "\n"))
-        distilled.binderID = harbor.id
+        distilled.binderID = wrenfield.id
         context.insert(distilled)
         Store.shared.save()
         controller.distill.setDistill(true, for: distilled)
@@ -61,7 +61,7 @@ extension SelfTest {
         var boardSeveral: Set<UUID> = []
         for (title, column, section) in [("Settle the pricing tiers", BoardColumn.done, "Pricing"), ("Write the support macros", .inProgress, "Support"),
                                          ("Brief the reporters", .ready, "Press")] {
-            let card = TaskCard(title: title, binderID: harbor.id, column: column)
+            let card = TaskCard(title: title, binderID: wrenfield.id, column: column)
             card.sourceID = distilled.id.uuidString
             card.distilledFrom = DistilledFrom(note: distilled.id, distill: distill, item: UUID(), section: section)
             context.insert(card)
@@ -99,36 +99,36 @@ extension SelfTest {
         }
         Store.shared.save()
         // A note three folders deep, the folders with long names, with Put on Board's notice showing.
-        let top = Store.shared.createFolder(named: "Marketing and communications", in: harbor.id)
-        let middle = Store.shared.createFolder(named: "Launch campaigns for the spring", in: harbor.id, parent: top?.id)
-        let deep = Store.shared.createFolder(named: "Social posts and announcements", in: harbor.id, parent: middle?.id)
-        let filed = NoteItem(text: "# Posts for the week the harbor launch goes out to everyone on the list\n\n"
+        let top = Store.shared.createFolder(named: "Marketing and communications", in: wrenfield.id)
+        let middle = Store.shared.createFolder(named: "Launch campaigns for the spring", in: wrenfield.id, parent: top?.id)
+        let deep = Store.shared.createFolder(named: "Social posts and announcements", in: wrenfield.id, parent: middle?.id)
+        let filed = NoteItem(text: "# Posts for the week the wrenfield launch goes out to everyone on the list\n\n"
                              + long.components(separatedBy: "\n").dropFirst().joined(separator: "\n"))
-        filed.binderID = harbor.id
+        filed.binderID = wrenfield.id
         filed.folderID = deep?.id
         context.insert(filed)
         let meeting = MeetingRecord(title: "A long review", appName: "Zoom", templateID: "general")
         meeting.status = "ready"
-        meeting.binderID = harbor.id
+        meeting.binderID = wrenfield.id
         meeting.summary = long
         meeting.userNotes = long
         context.insert(meeting)
         let heard = MeetingRecord(title: "A long capture", appName: nil, templateID: "general")
         heard.status = "ready"
         heard.kind = MeetingRecord.conversationKind
-        heard.binderID = harbor.id
+        heard.binderID = wrenfield.id
         heard.folderID = deep?.id
         heard.summary = long
         context.insert(heard)
         // Several meetings and several captures in a folder, to select together (lane RF3): long titles, a teammate's meeting
         // and one still recording among them, so the page shows each of its lines.
-        let booth = Store.shared.createFolder(named: "Booth week at the spring trade show", in: harbor.id)
+        let booth = Store.shared.createFolder(named: "Booth week at the spring trade show", in: wrenfield.id)
         var severalMeetings: Set<UUID> = [], severalCaptures: Set<UUID> = []
         for index in 1...4 {
             let record = MeetingRecord(title: "Booth planning session \(index) with the events team and the printer, about the banners", appName: "Zoom",
                                        templateID: "general")
             record.status = index == 4 ? "recording" : "ready"
-            record.binderID = harbor.id
+            record.binderID = wrenfield.id
             record.folderID = booth?.id
             if index == 3 {
                 record.isTeamCopy = true
@@ -142,7 +142,7 @@ extension SelfTest {
                                        templateID: "conversation")
             record.kind = MeetingRecord.conversationKind
             record.status = "ready"
-            record.binderID = harbor.id
+            record.binderID = wrenfield.id
             record.folderID = booth?.id
             context.insert(record)
             severalCaptures.insert(record.id)
@@ -150,14 +150,14 @@ extension SelfTest {
         Store.shared.save()
         check(deep != nil && Store.shared.folderNames(filed.folderID).count == 3, "the note is three folders deep: \(Store.shared.folderPath(filed.folderID))")
         let noticeCard = controller.board.create(from: filed, by: .you)
-        NoteEditor.noticeOnOpen = (filed.id, noticeCard, "Added to the \(harbor.name) board")
+        NoteEditor.noticeOnOpen = (filed.id, noticeCard, "Added to the \(wrenfield.name) board")
         defer { NoteEditor.noticeOnOpen = nil }
 
         // An agent's long conversation, with a question waiting on you, for the Agents page.
         let pennant = AgentProfile(name: "Pennant", wake: .board)
         AgentRegistry.shared.upsert(pennant)
         let talk = controller.board.create(title: "Book flights for Ignite", details: String(repeating: "Find a nonstop on the 16th. ", count: 12),
-                                           binderID: harbor.id, by: .you)
+                                           binderID: wrenfield.id, by: .you)
         controller.board.give(talk, to: pennant.name, by: .you)
         let pennantActor = BoardActor(name: pennant.name, kind: .agent)
         try? controller.board.claim(talk, by: pennantActor)
@@ -165,7 +165,7 @@ extension SelfTest {
             _ = controller.board.comment(talk, text: String(repeating: "Verified live on the airline's page: DL679, JFK to SFO, 3:59 PM to 7:35 PM, $831.80 with taxes. ", count: 4 + turn % 3),
                                          by: turn.isMultiple(of: 3) ? .you : pennantActor)
         }
-        let quiet = controller.board.create(title: "Compare fares", binderID: harbor.id, by: .you)
+        let quiet = controller.board.create(title: "Compare fares", binderID: wrenfield.id, by: .you)
         controller.board.give(quiet, to: pennant.name, by: .you)
         try? controller.board.claim(quiet, by: pennantActor)
         for turn in 0..<24 {
@@ -176,7 +176,7 @@ extension SelfTest {
 
         func hub(_ configure: (HubNavigation) -> Void) -> some View {
             let navigation = HubNavigation()
-            navigation.binderID = harbor.id
+            navigation.binderID = wrenfield.id
             configure(navigation)
             return HubView().environment(navigation).environment(controller).environment(controller.meetings)
                 .environment(controller.knowledge).environment(controller.team).environment(controller.capture)
@@ -255,10 +255,10 @@ extension SelfTest {
             AppDefaults.store.set(page.markdown, forKey: "notesShowMarkdown")
             MeetingsView.selectOnOpen = page.selected
             defer { MeetingsView.selectOnOpen = nil }
-            AppDefaults.store.set(page.name == "board-several", forKey: BoardView.groupKey(harbor.id))
+            AppDefaults.store.set(page.name == "board-several", forKey: BoardView.groupKey(wrenfield.id))
             AppDefaults.store.set(page.name == "board-crowded-grouped", forKey: BoardView.groupKey(crowded.id))
             BoardView.selectOnOpen = page.name == "board-several" ? boardSeveral : nil
-            defer { BoardView.selectOnOpen = nil; AppDefaults.store.removeObject(forKey: BoardView.groupKey(harbor.id)) }
+            defer { BoardView.selectOnOpen = nil; AppDefaults.store.removeObject(forKey: BoardView.groupKey(wrenfield.id)) }
             let window = HubWindowController.makeWindow(hub(page.configure), size: sizes[0])
             window.alphaValue = 0
             window.orderFrontRegardless()
@@ -389,7 +389,7 @@ extension SelfTest {
         AppDefaults.store.set(workShown, forKey: NotePopouts.workPanelKey)
         AppDefaults.store.set(popoutsKept, forKey: "notePopouts")
         // A card's window, with a long title, details and timeline.
-        let card = controller.board.create(title: String(repeating: "A card title longer than any window ", count: 4), details: long, binderID: harbor.id,
+        let card = controller.board.create(title: String(repeating: "A card title longer than any window ", count: 4), details: long, binderID: wrenfield.id,
                                           by: .you)
         for index in 1...30 {
             controller.board.comment(card, text: "Comment \(index): " + String(repeating: "words that wrap ", count: 20), by: .you, wake: .none)

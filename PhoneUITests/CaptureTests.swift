@@ -87,7 +87,7 @@ final class CaptureTests: XCTestCase {
 
         let row = app.buttons.matching(identifier: "conversationRow").firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 20), "The sample didn't show up")
-        let written = NSPredicate(format: "label CONTAINS[c] 'harbor launch'")
+        let written = NSPredicate(format: "label CONTAINS[c] 'wrenfield launch'")
         let transcribed = XCTNSPredicateExpectation(predicate: written, object: row)
         XCTAssertEqual(XCTWaiter().wait(for: [transcribed], timeout: 240), .completed, "It wasn't written down: \(row.label)")
         attach("written down")

@@ -7,10 +7,10 @@ final class NoteTemplateTests: XCTestCase {
         var components = DateComponents(year: 2026, month: 9, day: 28, hour: 14, minute: 30)
         components.timeZone = .current
         let date = Calendar.current.date(from: components)!
-        let filled = template.filled(date: date, binder: "Harbor launch", locale: Locale(identifier: "en_US"))
+        let filled = template.filled(date: date, binder: "Wrenfield launch", locale: Locale(identifier: "en_US"))
         XCTAssertTrue(filled.contains("Monday, September 28, 2026"), filled)
         XCTAssertTrue(filled.contains("2:30"), filled)
-        XCTAssertTrue(filled.contains("in Harbor launch"))
+        XCTAssertTrue(filled.contains("in Wrenfield launch"))
         XCTAssertTrue(filled.contains("[[2026-09-28]]"))
         XCTAssertFalse(filled.contains("{{"))
     }

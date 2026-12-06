@@ -29,7 +29,7 @@ extension SelfTest {
         var expected = fixtures.documents
         // And the bulk of a heavy user's library.
         var random = SeededGenerator(seed: 2_026)
-        let binders = ["Harbor launch", "Garden", "Hiring", "Ops"].enumerated().map { index, name in
+        let binders = ["Wrenfield launch", "Garden", "Hiring", "Ops"].enumerated().map { index, name in
             let binder = BinderRecord(name: name, colorIndex: index + 1)
             context.insert(binder)
             return binder
